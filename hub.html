@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Refresh Hub · iCARE</title>
+<link rel="stylesheet" href="fonts/css/rubik.css">
+<link rel="stylesheet" href="hub.css">
+<script src="image-frame.js"></script>
+<script src="star-border.js" defer></script>
+<script type="module" src="hub.js"></script>
+</head>
+<body>
+<img id="plant-shadows" src="assets/hub-shadows.webp" alt="" aria-hidden="true">
+<a href="index.html" class="home-link" data-edit="hub-home" data-en="Back to iCARE" data-zh="返回 iCARE">Back to iCARE</a>
+<main>
+  <section id="landing" class="panel">
+    <h1 data-edit="hub-title" data-en="Refresh Hub" data-zh="休息空间">Refresh Hub</h1>
+    <p data-edit="hub-description" data-en="It’s time to take a break and replenish your energy." data-zh="是时候休息一下，补充能量了。">It’s time to take a break and replenish your energy.</p>
+    <button id="start" class="circle" type="button" aria-label="Start a refresh session">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9m5-6a8 8 0 1 1-10 0"/></svg>
+    </button>
+  </section>
+  <section id="session" hidden aria-label="Refresh session">
+    <div class="aurora" aria-hidden="true"><canvas></canvas></div>
+    <span id="countdown" role="timer" aria-label="Time remaining">0:30</span>
+    <div class="session-copy" aria-live="polite">
+      <h1 id="prompt-title"></h1>
+      <p id="prompt-detail"></p>
+    </div>
+    <div class="controls">
+      <button id="back-to-hub" class="circle" type="button" aria-label="Back to Refresh Hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 5-7 7 7 7M6 12h13"/></svg></button>
+      <button id="pause" class="circle" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="playing-icon" d="M9 5v14m6-14v14" /><path class="paused-icon" d="m9 5 11 7-11 7Z" /></svg></button>
+      <button id="mute" class="circle" type="button" aria-label="Mute audio" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Z" /><path class="sound-icon" d="M16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10" /><path class="muted-icon" d="m17 10 4 4m0-4-4 4" /></svg></button>
+      <button id="reset" type="button" data-edit="hub-reset" data-en="End session" data-zh="结束休息">End session</button>
+    </div>
+  </section>
+  <section id="complete" class="panel" hidden>
+    <img class="complete-photo" src="assets/hub-complete.webp" alt="Soft sunlight and palm shadows">
+    <div>
+    <h1 tabindex="-1" data-edit="hub-finish" data-en="Take that pause with you." data-zh="把这片刻宁静带在身边。">Take that pause with you.</h1>
+    <p data-edit="hub-finish-description" data-en="Our foldable eye masks offer a similar moment of refreshment. Choose gentle warmth or a cooling touch and take a quiet break wherever you are." data-zh="我们的折叠眼罩也能带来片刻清新。选择温热或清凉，无论身在何处，都能安静休息。">Our foldable eye masks offer a similar moment of refreshment. Choose gentle warmth or a cooling touch and take a quiet break wherever you are.</p>
+    <a class="shop-link star-border-btn" href="index.html?page=store"><canvas class="star-canvas" aria-hidden="true"></canvas><span data-edit="hub-shop" data-en="Shop eye masks" data-zh="选购眼罩">Shop eye masks</span></a>
+    </div>
+  </section>
+</main>
+<dialog id="duration" aria-labelledby="durationTitle">
+  <form class="duration-panel">
+    <h2 id="durationTitle" data-edit="hub-duration" data-en="How long would you like to pause?" data-zh="你想休息多久？">How long would you like to pause?</h2>
+    <div class="duration-options">
+      <button type="button" data-seconds="30" data-edit="hub-30" data-en="30 seconds" data-zh="30 秒">30 seconds</button>
+      <button type="button" data-seconds="60" data-edit="hub-60" data-en="1 minute" data-zh="1 分钟">1 minute</button>
+      <button type="button" data-seconds="180" data-edit="hub-180" data-en="3 minutes" data-zh="3 分钟">3 minutes</button>
+    </div>
+    <button id="cancel" class="quiet" type="button" data-edit="hub-cancel" data-en="Cancel" data-zh="取消">Cancel</button>
+    <a href="index.html" class="quiet modal-home" data-edit="hub-home" data-en="Back to iCARE" data-zh="返回 iCARE">Back to iCARE</a>
+  </form>
+</dialog>
+<script type="application/json" id="published-content">{"text":{"fd4f4dfc40ba77":{"en":"We wear, because we care.","zh":"冷暖之间，爱护每一刻。"},"85a764fdb8409c":{"en":"100% Reusable","zh":"100% 可重复使用"},"d9c55f18790e9f":{"en":"To bring comfort to every pair of eyes, without compromise.","zh":"给每一双眼睛带来安慰，毫不妥协。"},"hub-home":{"zh":"返回爱可护"},"46183dcaf67838":{"en":"THE FOLDABLE FOREHEAD EYE MASK","zh":"可折叠前额眼罩"},"da13d9c021f5f0":{"en":"Heating & cooling · folds out to forehead","zh":"加热和冷却 · 折叠到额头"},"8cfb14a9f26c71":{"en":"iCARE Foldable Forehaed Eyemask","zh":"iCare 可折叠眼罩"},"15ccc5571a6d51":{"en":"A quiet ritual for tired eyes. Reusable gel packs warms or cools within minutes and is slid into insertable slots of the mask. The soft, adjustable strap and ultra-slim fold make it the perfect companion for home, travel, or the office.","zh":"一个安静的仪式，适合疲惫的眼睛。 可重复使用的凝胶在几分钟内温暖或冷却，并滑入面罩的可插入槽中。 柔软、可调节的表带和超薄的折叠使其成为家庭、旅行或办公室的完美伴侣。"},"3a5373cd82d72c":{"en":"The iCARE Mask","zh":"iCare 面具"},"sustain-stat-life":{"zh":"10 岁以上","en":"10+ yrs"},"f87df54b15c5da":{"en":"The people behind iCARE's development.","zh":"iCare 发展背后的人。"},"9cb4503771be7c":{"zh":"爱可护重新定义眼部舒适。只需几秒钟，即可从舒缓温暖切换到清爽冰凉——我们的折叠眼罩完美贴合你的生活。"},"bf1e254a20e4f3":{"zh":"加入爱可护社区，为你的每一天带来舒适。"},"a3a4b9dacc1c6c":{"zh":"爱可护的使命是让您的日常生活尽可能舒适。我们专注于您的眼睛和额头，提供舒缓、可调节的冷热敷眼罩供日常使用。"},"6c7ac78e38a654":{"zh":"除了舒适，爱可护也优先考虑保持地球的绿色环境。您的眼罩以及可重复使用的冷热敷包都是完全可持续的。"},"a4227f303764ae":{"zh":"爱可护可持续发展承诺"},"249115ec8bf78d":{"zh":"爱可护旨在经久耐用。 我们致力于减少浪费并保持我们的足迹轻盈。","en":"iCARE is designed to last. We’re committed to reducing waste and keeping our footprint light."},"3d7625fd425d8b":{"zh":"在爱可护，我们相信关爱自己与关爱地球可以齐头并进。我们的眼罩、加热包和冷却包都是100%可重复使用的——旨在被反复享用，而不是用一次就扔掉。我们致力于做出深思熟虑的选择，创造专为重复使用而设计的产品，并不断寻找在我们品牌中减少浪费的方法。每次您重复使用爱可护产品时，您都在迈向更用心的生活方式。"},"hub-title":{"en":"Welcome to the Refresh Hub","zh":"欢迎来到刷新中心"},"splash-brand":{"en":"iCARE · 爱可护","zh":"iCARE 爱可护"},"ccba237073b4f0":{"en":"“A quiet ritual for tired eyes and minds.”","zh":"“疲惫的眼睛和思想的安静仪式。”"},"caadd3e6d5676a":{"en":"Our eye masks, heating packs, and cooling packs are 100% reusable—they’re not designed for single use. With proper care, each product can be used for more than a decade at pristine condition, making them a convenient option for your comfort and relaxation routine.","zh":"我们的眼罩、加热包和冷却包是 100% 可重复使用的——它们不是为一次性设计的。 经过适当的保养，每种产品都可以在原始状态下使用十多年，使它们成为您舒适和放松的便捷选择。"},"17ec302634c4d8":{"en":"reusable","zh":"可重复使用"},"sustain-stat-content":{"en":"100%","zh":"100%"},"b35bf26322dfc5":{"en":"iCARE is investigating and working towards ethical silk production. We acknowledge and understand that the harvesting of our silk takes thousands of silkworms to make a small amount of fabric. Our team is looking into other sustainable conventional silk alternatives, such as Peace silk or Ahimsa silk. As a company, we need to do better! ","zh":"iCare 正在研究并致力于道德丝绸生产。 我们承认并理解我们的丝绸的收获需要数千只蚕来制作少量的织物。 我们的团队正在研究其他可持续的传统丝绸替代品，例如 Peace Silk 或 Ahimsa Silk。 作为一家公司，我们需要做得更好！"},"2b5e15e280ef77":{"en":"Review our progress for an ethical tomorrow","zh":"回顾我们的进度，以获得道德明天"},"3385701fc19dd1":{"en":"Foldable heating & cooling forehead eyemask. Designed for comfort, built for the planet.","zh":"可折叠加热和冷却前额眼罩。 专为舒适而设计，专为地球而设计。"},"home-stat-fold":{"en":"1.7 cm","zh":"1.7 厘米"}},"images":{"portrait-siena":"assets/published-a697b3e7cdd3e77c4d0d.webp","portrait-cedric":"assets/published-b8121a6e19b1fdc08286.webp","portrait-imogen":"assets/published-aa01ca0cfbbac2a8107e.webp","portrait-lucas":"assets/published-ac7a8073406f6fcb0727.webp","portrait-ashton":"assets/published-b721b8346a5a11afeab9.webp","assets/hub-complete.webp":"assets/published-4497cd380206c05e9b8e.webp","portrait-jolie":"assets/published-ca4a89de41d751bd31af.webp","assets/mission-shadow.webp":"assets/published-dc380fabe25008695303.webp","home-wide-image":"assets/published-c7c4953312fe912e9c5c.webp","assets/sustain-palm.webp":"assets/published-e2efb0c164e6474d152d.webp","assets/sustain-canopy.webp":"assets/published-4b97580e632e3dc79b98.webp"},"format":{"fd4f4dfc40ba77":{},"f87df54b15c5da":{"align":"left"},"hub-title":{"leading_en":0.8},"3d21775cd60083":{},"15071e06f8176c":{},"4bb5605dfc5c30":{"weight":"500"},"6c7ac78e38a654":{},"a3a4b9dacc1c6c":{},"3fb76449c0762d":{"italic":false,"align":"left","size":2.8},"72271dec619e07":{},"249115ec8bf78d":{},"a4227f303764ae":{},"3d7625fd425d8b":{},"8ded2b384940a8":{},"title-mission":{},"title-sustainability":{},"title-team":{},"splash-title":{},"3a5373cd82d72c":{"align":"left"},"hub-finish":{"leading_en":0.8},"ccba237073b4f0":{"color":"#163c37"},"bf1e254a20e4f3":{},"d9c55f18790e9f":{"color":"#1e569f","italic":true}},"commercial":"assets/commercial.mp4","imageFrames":{"assets/mission-shadow.webp":{"y":50,"x":70,"fit":"cover"},"assets/sustain-palm.webp":{"x":50,"scale":100,"y":50},"home-wide-image":{"x":50,"scale":100,"y":65},"assets/sustain-canopy.webp":{"y":25,"x":50}},"priceCents":12500,"layout":{"home":["home-hero","material","product-features","warm-quote-section","home-image-strip","stats-blend","cta-section"],"hero-copy":["46183dcaf67838","hero-headline","9cb4503771be7c","hero-actions"]},"hubPrompts":{"hub-prompt-0-title":{"en":"Take a deep breath in.","zh":"深吸一口气。"},"hub-prompt-0-detail":{"en":"Make a little space to recharge.","zh":"留一点时间恢复精力。"},"hub-prompt-1-title":{"en":"Let your eyes rest.","zh":"让双眼休息一下。"},"hub-prompt-1-detail":{"en":"Soften your gaze, or gently close your eyes.","zh":"放松目光，或轻轻闭上双眼。"},"hub-prompt-2-title":{"en":"Drop your shoulders.","zh":"放松肩膀。"},"hub-prompt-2-detail":{"en":"Let the next exhale be a little slower.","zh":"让下一次呼气慢一点。"},"hub-prompt-3-title":{"en":"Take your time.","zh":"慢慢来。"},"hub-prompt-3-detail":{"en":"For this moment, there’s nowhere else you need to be.","zh":"这一刻，你只需要待在这里。"}}}</script>
+</body>
+</html>

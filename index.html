@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="en" class="splash-pending">
+<head>
+<script>
+  const navigation = performance.getEntriesByType('navigation')[0];
+  if (navigation?.type !== 'reload' && document.referrer) {
+    const previous = new URL(document.referrer);
+    if (previous.href === new URL('hub.html', location.href).href) {
+      document.documentElement.classList.remove('splash-pending');
+    }
+  }
+</script>
+<style>html.splash-pending{overflow:hidden;background:#e8e0cb}html.splash-pending body>:not(#welcome){visibility:hidden}html.splash-pending #welcome{display:grid;position:fixed;inset:0;z-index:9999}</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>iCARE · foldable heating & cooling eyemask</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="fonts/css/icons.css">
+  <!-- Google Fonts -->
+  <link href="fonts/css/rubik.css" rel="stylesheet">
+  <style>
+    /* ---------- GLOBAL RESET & VARIABLES ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Rubik', sans-serif;
+    }
+
+    :root {
+      --brand-blue: #1e569f;
+      --brand-cream: #fff3c2;
+      --brand-teal: #75bbb4;
+      --ivory: #f7f3ea;
+      --oak: #6b5a4e;
+      --solis: #f6e9d3;
+      --text-dark: #2c3e4e;
+      --text-muted: #5c6e7c;
+      --shadow-soft: 0 12px 36px rgba(107, 90, 78, 0.08);
+      --transition: 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    /* Dynamic, living background */
+    body {
+      color: var(--text-dark);
+      line-height: 1.7;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      background: 
+        radial-gradient(ellipse at 15% 5%, rgba(117, 187, 180, 0.15) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 25%, rgba(246, 233, 211, 0.55) 0%, transparent 55%),
+        radial-gradient(ellipse at 50% 85%, rgba(107, 90, 78, 0.06) 0%, transparent 60%),
+        linear-gradient(135deg, #f5f0e8 0%, #efeae1 35%, #eae4d9 70%, #e5ded3 100%);
+      background-attachment: fixed;
+      background-size: 200% 200%;
+      animation: bgShift 20s ease-in-out infinite alternate;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    @keyframes bgShift {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 100% 100%; }
+    }
+
+    /* Gentle floating orbs */
+    body::before,
+    body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      width: 550px; height: 550px;
+      background: radial-gradient(circle, var(--brand-teal), transparent 70%);
+      top: -140px; left: -120px;
+      animation: floatOrb 22s ease-in-out infinite alternate;
+    }
+
+    body::after {
+      width: 650px; height: 650px;
+      background: radial-gradient(circle, var(--solis), transparent 70%);
+      bottom: -200px; right: -140px;
+      animation: floatOrb2 26s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(90px, 70px) scale(1.12); }
+    }
+    @keyframes floatOrb2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-80px, -60px) scale(1.15); }
+    }
+
+    /* ---------- TYPOGRAPHY ---------- */
+    h1, h2, h3, h4, .logo span, .nav-links a, .btn, .stat-number {
+      font-family: 'Rubik', sans-serif;
+    }
+
+    .serif, .mission-quote p, .warm-quote, .testimonial-item p {
+      font-family: "Times New Roman", serif;
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .chinese-text {
+      font-family: "Times New Roman", serif;
+      font-weight: 500;
+    }
+
+    h1 { font-size: 3.2rem; font-weight: 400; letter-spacing: -0.02em; color: var(--brand-blue); margin-bottom: 16px; line-height: 1.15; }
+    h2 { font-size: 2.2rem; font-weight: 400; color: var(--brand-blue); margin-bottom: 24px; letter-spacing: -0.01em; }
+    h3 { font-size: 1.4rem; font-weight: 500; color: var(--brand-blue); margin-bottom: 12px; }
+    .subhead { font-size: 1.15rem; color: var(--text-muted); max-width: 680px; margin-bottom: 40px; font-weight: 300; }
+
+    /* ---------- UTILITY ---------- */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
+
+    .page { display: none; flex: 1; padding: 48px 0 80px; animation: pageIn 0.8s cubic-bezier(0.23, 1, 0.32, 1); }
+    .page.active { display: block; }
+    @keyframes pageIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ---------- SCROLL REVEAL ---------- */
+    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s cubic-bezier(0.23, 1, 0.32, 1), transform 1s cubic-bezier(0.23, 1, 0.32, 1); }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.15s; }
+    .reveal-delay-2 { transition-delay: 0.3s; }
+    .reveal-delay-3 { transition-delay: 0.45s; }
+
+    @keyframes floatImg {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    /* ---------- NAVIGATION BAR ---------- */
+    .navbar {
+      position: sticky; top: 16px; z-index: 100; margin: 16px auto 0;
+      max-width: 1200px; width: calc(100% - 48px); border-radius: 60px;
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(20px) saturate(1.5); -webkit-backdrop-filter: blur(20px) saturate(1.5);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 8px 32px rgba(107, 90, 78, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      padding: 10px 24px; transition: var(--transition);
+    }
+
+    .navbar::before {
+      content: ''; position: absolute; inset: 0; border-radius: 60px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, transparent 50%, rgba(117,187,180,0.06) 100%);
+      pointer-events: none;
+    }
+
+    .nav-container { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; position: relative; z-index: 1; }
+
+    .logo-container { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-container i { color: var(--brand-teal); font-size: 1.8rem; transition: var(--transition); }
+    .logo-container:hover i { transform: rotate(-8deg) scale(1.08); }
+    
+    .logo-text-wrapper {
+      position: relative;
+      width: 100px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+    }
+    
+    .logo-text {
+      position: absolute;
+      left: 0; top: 50%;
+      transform: translateY(-50%);
+      font-weight: 500;
+      font-size: 1.7rem;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .logo-text.english {
+      background: linear-gradient(135deg, var(--brand-blue) 0%, #2a6db8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    .logo-text.chinese {
+      color: var(--brand-blue);
+      font-family: "Times New Roman", serif;
+      font-weight: 600;
+      font-size: 1.6rem;
+      opacity: 0;
+      transform: translateY(-50%) translateX(10px);
+    }
+
+    .logo-text.swap-out { opacity: 0 !important; transform: translateY(-50%) translateX(-10px) !important; }
+    .logo-text.swap-in { opacity: 1 !important; transform: translateY(-50%) translateX(0) !important; }
+
+    .nav-links { display: flex; gap: 4px; flex-wrap: wrap; list-style: none; align-items: center; position: relative; }
+
+    .nav-pill {
+      position: absolute; top: 50%; left: 0; height: 38px; transform: translateY(-50%);
+      border-radius: 40px; background: linear-gradient(135deg, var(--brand-blue), #2a6db8);
+      box-shadow: 0 4px 14px rgba(30, 86, 159, 0.2);
+      transition: left 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none; z-index: 0; opacity: 0;
+    }
+    .nav-pill.ready { opacity: 1; }
+
+    .nav-links li { position: relative; z-index: 1; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-muted); font-weight: 300; padding: 9px 18px;
+      border-radius: 40px; transition: color 0.3s ease; font-size: 0.95rem; display: inline-block;
+    }
+    .nav-links a:hover { color: var(--brand-blue); }
+    .nav-links a.active { color: white; font-weight: 400; }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.55); border: 1px solid rgba(255, 255, 255, 0.7);
+      color: var(--brand-blue); width: 42px; height: 42px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+      transition: var(--transition); font-size: 1rem; position: relative; margin-left: 8px;
+    }
+    .icon-btn:hover { background: rgba(255, 255, 255, 0.8); transform: scale(1.05); }
+
+    .cart-count {
+      position: absolute; top: -4px; right: -4px; background: var(--brand-teal);
+      color: var(--brand-blue); font-size: 0.65rem; font-weight: 600;
+      width: 18px; height: 18px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ---------- BUTTONS ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(135deg, var(--brand-blue), #2a6db8); color: white;
+      border: none; padding: 14px 34px; border-radius: 50px; font-weight: 400; font-size: 1rem;
+      cursor: pointer; transition: var(--transition); text-decoration: none;
+      box-shadow: 0 8px 22px rgba(30, 86, 159, 0.18); border: 1px solid rgba(255, 255, 255, 0.15);
+      position: relative; overflow: hidden;
+    }
+    .btn::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(120deg, transparent 20%, rgba(255,255,255,0.2) 50%, transparent 80%);
+      transform: translateX(-100%); transition: transform 0.7s ease;
+    }
+    .btn:hover::after { transform: translateX(100%); }
+    .btn:hover { transform: translateY(-2px) scale(1.01); box-shadow: 0 14px 30px rgba(30, 86, 159, 0.25); }
+
+    .btn-accent { background: linear-gradient(135deg, var(--brand-teal), #5ea9a1); box-shadow: 0 8px 22px rgba(117, 187, 180, 0.3); color: var(--brand-blue); font-weight: 500; }
+    .btn-outline { background: rgba(255, 255, 255, 0.35); backdrop-filter: blur(8px); color: var(--brand-blue); border: 1.5px solid var(--brand-blue); box-shadow: 0 4px 12px rgba(30, 86, 159, 0.06); }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.6); }
+
+    /* Floating Checkout Button */
+    .floating-checkout-btn {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      opacity: 0;
+      z-index: 150;
+      background: linear-gradient(135deg, var(--brand-teal), #5ea9a1);
+      color: var(--brand-blue);
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      box-shadow: 0 12px 32px rgba(117, 187, 180, 0.4);
+      cursor: pointer;
+      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .floating-checkout-btn.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+    .floating-checkout-btn:hover {
+      transform: translateX(-50%) translateY(-4px) scale(1.02);
+      box-shadow: 0 16px 40px rgba(117, 187, 180, 0.5);
+    }
+
+    /* StarBorder Effect */
+    .star-border-btn { position: relative; isolation: isolate; }
+    .star-border-btn .star-canvas { position: absolute; top: -48px; left: -48px; z-index: -1; width: calc(100% + 96px); height: calc(100% + 96px); pointer-events: none; border-radius: inherit; }
+
+    /* ---------- HOME PAGE ---------- */
+    .hero {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; margin-bottom: 60px;
+    }
+    .hero-content h1 {
+      font-size: 3.4rem; line-height: 1.2; margin-bottom: 24px;
+    }
+    .hero-main-title {
+      font-family: "Times New Roman", serif; font-style: italic; font-weight: 400;
+      color: var(--brand-blue); display: block; margin-bottom: 8px;
+    }
+    .hero-main-title-chinese {
+      font-family: "Times New Roman", serif; font-weight: 500;
+      color: var(--brand-teal); display: block; font-size: 2.4rem; letter-spacing: 2px;
+    }
+    .hero-content p {
+      font-size: 1.15rem; color: var(--text-muted); margin-bottom: 36px; font-weight: 300; max-width: 480px;
+    }
+    .hero-visual {
+      position: relative; border-radius: 48px; overflow: hidden; box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255, 255, 255, 0.5); aspect-ratio: 4 / 3;
+      display: flex; align-items: center; justify-content: center;
+      background: #fff; /* White background for hero image */
+      animation: floatImg 8s ease-in-out infinite;
+    }
+    .hero-visual img { width: 100%; height: 100%; object-fit: contain; opacity: 0.95; transition: transform 8s ease; }
+    .hero-visual:hover img { transform: scale(1.04); }
+
+    /* Product Features Grid */
+    .product-features { padding: 60px 0; position: relative; }
+    .product-features h2 { text-align: center; margin-bottom: 48px; }
+    .features-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px 48px; max-width: 900px; margin: 0 auto; }
+    .feature-item { display: flex; gap: 20px; align-items: flex-start; padding: 16px 0; transition: var(--transition); }
+    .feature-item:hover { transform: translateX(6px); }
+    .feature-item i {
+      font-size: 1.6rem; color: var(--brand-teal); background: rgba(117, 187, 180, 0.15);
+      padding: 18px; border-radius: 24px; transition: var(--transition); animation: floatIcon 5s ease-in-out infinite;
+    }
+    .feature-item:nth-child(2) i { animation-delay: 1s; }
+    .feature-item:nth-child(3) i { animation-delay: 2s; }
+    .feature-item:nth-child(4) i { animation-delay: 3s; }
+    .feature-item:hover i { background: rgba(117, 187, 180, 0.3); transform: scale(1.1) rotate(5deg); }
+    .feature-item h4 { font-size: 1.15rem; font-weight: 500; color: var(--brand-blue); margin-bottom: 4px; margin-top: 4px; }
+    .feature-item p { color: var(--text-muted); font-size: 0.95rem; font-weight: 300; line-height: 1.6; }
+
+    /* Warm Quote */
+    .warm-quote-section { text-align: center; padding: 72px 0; }
+    .warm-quote-section .warm-quote { font-size: 2.4rem; color: var(--brand-blue); max-width: 800px; margin: 0 auto; line-height: 1.35; }
+    .warm-quote-section .warm-quote em { color: var(--brand-teal); }
+
+    /* Eyemask Strip */
+    .nature-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 56px 0; }
+    .nature-strip .nature-img {
+      border-radius: 32px; overflow: hidden; aspect-ratio: 3 / 4; box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255, 255, 255, 0.5); transition: var(--transition); animation: floatImg 6s ease-in-out infinite;
+      background: #fff; /* Ensure white background for product images */
+    }
+    .nature-strip .nature-img:nth-child(2) { animation-delay: 2s; }
+    .nature-strip .nature-img:nth-child(3) { animation-delay: 4s; }
+    .nature-strip .nature-img:hover { transform: translateY(-6px) scale(1.01); }
+    .nature-strip .nature-img img { width: 100%; height: 100%; object-fit: contain; transition: transform 6s ease; }
+    .nature-strip .nature-img:hover img { transform: scale(1.06); }
+
+    /* Stats */
+    .stats-blend {
+      display: flex; justify-content: space-around; flex-wrap: wrap; gap: 32px; padding: 60px 28px;
+      margin: 60px 0; background: radial-gradient(ellipse at center, rgba(117, 187, 180, 0.15) 0%, transparent 70%);
+      border-radius: 48px; position: relative;
+    }
+    .stat-item { text-align: center; transition: var(--transition); }
+    .stat-item:hover { transform: scale(1.05); }
+    .stat-item .stat-number { font-size: 2.8rem; font-weight: 400; color: var(--brand-blue); line-height: 1.1; }
+    .stat-item .stat-label { font-weight: 300; color: var(--text-muted); margin-top: 6px; font-size: 0.95rem; }
+
+    /* Testimonials */
+    .testimonials-section { padding: 80px 0; position: relative; }
+    .testimonials-section h2 { text-align: center; margin-bottom: 48px; }
+    .testimonial-blend { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; max-width: 1000px; margin: 0 auto; }
+    .testimonial-item {
+      padding: 28px 0 28px 24px; border-left: 2px solid rgba(117, 187, 180, 0.3); transition: var(--transition);
+    }
+    .testimonial-item:hover { border-left-color: var(--brand-teal); transform: translateX(6px); background: linear-gradient(90deg, rgba(255,255,255,0.2), transparent); }
+    .testimonial-item p { font-size: 1.1rem; color: var(--text-dark); margin-bottom: 16px; line-height: 1.6; }
+    .testimonial-item .author { font-family: 'Rubik', sans-serif; font-weight: 400; color: var(--brand-blue); font-size: 0.9rem; font-style: normal; letter-spacing: 1px; }
+
+    /* CTA */
+    .cta-section { text-align: center; padding: 80px 0 40px; position: relative; }
+    .cta-section h2 { font-size: 2.2rem; margin-bottom: 16px; }
+    .cta-section p { color: var(--text-muted); margin-bottom: 32px; font-weight: 300; font-size: 1.1rem; }
+
+    /* ---------- MISSION PAGE ---------- */
+    .mission-page-header { text-align: center; margin-bottom: 64px; }
+    .mission-core-text { max-width: 720px; margin: 0 auto 64px; text-align: center; }
+    .mission-core-text p { font-size: 1.2rem; color: var(--text-muted); font-weight: 300; line-height: 1.8; margin-bottom: 24px; }
+    .mission-core-text p:last-child { margin-bottom: 0; }
+    
+    .mission-quote {
+      background: linear-gradient(135deg, var(--brand-blue), #164a8a);
+      color: white;
+      padding: 32px 40px;
+      border-radius: 32px;
+      text-align: center;
+      margin: 0 auto 72px;
+      max-width: 900px;
+      box-shadow: 0 20px 56px rgba(30, 86, 159, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+    .mission-quote::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(117, 187, 180, 0.15), transparent 60%);
+      pointer-events: none;
+    }
+    .mission-quote p {
+      font-size: 1.4rem;
+      font-weight: 300;
+      line-height: 1.5;
+      font-style: italic;
+      position: relative; z-index: 1; margin: 0;
+    }
+    .mission-quote i { color: var(--brand-cream); margin: 0 12px; opacity: 0.6; font-size: 1.1rem; }
+    
+    .mission-story-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; max-width: 1000px; margin: 0 auto; align-items: start; }
+    .mission-story-image {
+      border-radius: 32px; overflow: hidden; box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255, 255, 255, 0.5); aspect-ratio: 4 / 5; animation: floatImg 8s ease-in-out infinite;
+      background: #fff;
+    }
+    .mission-story-image img { width: 100%; height: 100%; object-fit: contain; }
+    .mission-story-text h2 { font-size: 2rem; color: var(--brand-blue); margin-bottom: 24px; }
+    .mission-story-text p { font-size: 1.05rem; color: var(--text-muted); font-weight: 300; line-height: 1.8; margin-bottom: 20px; }
+
+    /* ---------- BUY PAGE ---------- */
+    .buy-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; margin-top: 24px; }
+    .buy-image {
+      border-radius: 48px; overflow: hidden; box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255, 255, 255, 0.5); aspect-ratio: 1 / 1;
+      background: #fff; /* White bg for product shot */
+      position: sticky; top: 100px; animation: floatImg 8s ease-in-out infinite;
+    }
+    .buy-image img { width: 100%; height: 100%; object-fit: contain; transition: opacity 0.4s ease; }
+    .buy-details h1 { font-size: 2.4rem; margin-bottom: 8px; }
+    .buy-details .price { font-size: 2rem; font-weight: 500; color: var(--brand-blue); margin: 16px 0 8px; }
+    .buy-details .price small { font-size: 1rem; font-weight: 300; color: var(--text-muted); }
+    .buy-details .desc { color: var(--text-muted); font-weight: 300; margin: 20px 0 32px; max-width: 440px; }
+    .color-swatches { display: flex; gap: 16px; margin: 24px 0 36px; flex-wrap: wrap; }
+    .swatch {
+      width: 52px; height: 52px; border-radius: 50%; cursor: pointer; border: 3px solid transparent;
+      transition: var(--transition); position: relative; box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .swatch:hover { transform: scale(1.08); }
+    .swatch.selected { border-color: var(--brand-blue); box-shadow: 0 0 0 3px rgba(30, 86, 159, 0.15), 0 4px 12px rgba(0,0,0,0.08); }
+    .swatch-label { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; font-weight: 400; letter-spacing: 0.5px; }
+    .buy-actions { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+    .buy-actions .btn { min-width: 200px; }
+    .buy-note {
+      margin-top: 32px; font-size: 0.9rem; color: var(--text-muted); font-weight: 300;
+      display: flex; gap: 24px; flex-wrap: wrap;
+    }
+    .buy-note span { display: inline-flex; align-items: center; gap: 8px; }
+    .buy-note i { color: var(--brand-teal); }
+
+    /* ---------- SUSTAINABILITY PAGE ---------- */
+    .sustain-lush-bg {
+      background: transparent;
+      padding: 0;
+      margin-top: 40px;
+    }
+
+    /* Added Pledge Section */
+    .sustain-pledge {
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(12px);
+      padding: 48px;
+      border-radius: 32px;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 56px;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+    .sustain-pledge h3 {
+      font-size: 1.6rem;
+      color: #1b5e3a;
+      margin-bottom: 16px;
+    }
+    .sustain-pledge p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    .sustain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+    .sustain-block {
+      background: rgba(255, 255, 255, 0.4); backdrop-filter: blur(12px); padding: 40px;
+      border-radius: 32px; border: 1px solid rgba(255, 255, 255, 0.6); box-shadow: var(--shadow-soft); transition: var(--transition);
+    }
+    .sustain-block:hover { background: rgba(255, 255, 255, 0.6); transform: translateY(-5px); }
+    .sustain-block i { font-size: 2.2rem; color: #2e7d5e; margin-bottom: 20px; display: inline-block; }
+    .sustain-block h3 { font-size: 1.5rem; margin-bottom: 12px; color: #1b5e3a; }
+    .sustain-block p { color: var(--text-muted); font-weight: 300; font-size: 1rem; }
+
+    .sustain-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 56px; text-align: center; }
+    .sustain-stat-item { padding: 24px; background: rgba(255, 255, 255, 0.3); border-radius: 24px; }
+    .sustain-stat-item .stat-number { font-size: 2.8rem; font-weight: 400; color: #1b5e3a; }
+    .sustain-stat-item .stat-label { color: var(--text-muted); font-weight: 300; font-size: 0.9rem; margin-top: 4px; }
+
+    .sustain-cta {
+      margin-top: 56px; background: linear-gradient(135deg, rgba(117, 187, 180, 0.2), rgba(46, 125, 94, 0.1));
+      border-radius: 32px; padding: 48px; border: 1px solid rgba(46, 125, 94, 0.15);
+    }
+    .sustain-cta h3 { display: flex; align-items: center; gap: 12px; font-size: 1.5rem; color: #1b5e3a; }
+    .sustain-cta p { color: var(--text-muted); font-weight: 300; margin-top: 12px; max-width: 680px; }
+
+    /* ---------- CART DRAWER ---------- */
+    .cart-overlay {
+      position: fixed; inset: 0; background: rgba(30, 43, 60, 0.35);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0.4s ease; z-index: 200;
+    }
+    .cart-overlay.open { opacity: 1; visibility: visible; }
+    .cart-drawer {
+      position: fixed; top: 0; right: -420px; width: 400px; max-width: 90vw; height: 100vh;
+      background: rgba(250, 247, 242, 0.92); backdrop-filter: blur(28px) saturate(1.4);
+      -webkit-backdrop-filter: blur(28px) saturate(1.4); box-shadow: -12px 0 48px rgba(30, 43, 60, 0.12);
+      z-index: 201; transition: right 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+      display: flex; flex-direction: column; border-left: 1px solid rgba(255, 255, 255, 0.6);
+    }
+    .cart-drawer.open { right: 0; }
+    .cart-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 28px 28px 20px; border-bottom: 1px solid rgba(30, 86, 159, 0.08);
+    }
+    .cart-header h3 { font-size: 1.3rem; font-weight: 500; color: var(--brand-blue); margin: 0; }
+    .cart-close {
+      background: transparent; border: none; font-size: 1.4rem; color: var(--text-muted);
+      cursor: pointer; width: 36px; height: 36px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; transition: var(--transition);
+    }
+    .cart-close:hover { background: rgba(30, 86, 159, 0.06); color: var(--brand-blue); }
+    .cart-items { flex: 1; overflow-y: auto; padding: 20px 28px; }
+    .cart-empty {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      height: 100%; color: var(--text-muted); font-weight: 300; text-align: center; gap: 12px;
+    }
+    .cart-empty i { font-size: 2.8rem; color: rgba(117, 187, 180, 0.4); }
+    .cart-item { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(30, 86, 159, 0.06); align-items: center; }
+    .cart-item:last-child { border-bottom: none; }
+    .cart-item-img {
+      width: 64px; height: 64px; border-radius: 16px; overflow: hidden;
+      flex-shrink: 0; background: #fff;
+    }
+    .cart-item-img img { width: 100%; height: 100%; object-fit: contain; }
+    .cart-item-info { flex: 1; min-width: 0; }
+    .cart-item-info h4 { font-size: 0.95rem; font-weight: 500; color: var(--brand-blue); margin-bottom: 2px; }
+    .cart-item-info .cart-color { font-size: 0.8rem; color: var(--text-muted); font-weight: 300; }
+    .cart-item-info .cart-price { font-size: 0.9rem; font-weight: 400; color: var(--brand-blue); margin-top: 4px; }
+    .cart-item-qty { display: flex; align-items: center; gap: 8px; }
+    .cart-item-qty button {
+      width: 28px; height: 28px; border-radius: 50%; border: 1px solid rgba(30, 86, 159, 0.15);
+      background: rgba(255, 255, 255, 0.6); color: var(--brand-blue); cursor: pointer;
+      font-size: 0.8rem; display: flex; align-items: center; justify-content: center; transition: var(--transition);
+    }
+    .cart-item-qty button:hover { background: var(--brand-teal); border-color: var(--brand-teal); color: white; }
+    .cart-item-qty span { font-size: 0.9rem; font-weight: 500; color: var(--brand-blue); min-width: 20px; text-align: center; }
+    .cart-item-remove { background: transparent; border: none; color: var(--text-muted); cursor: pointer; font-size: 0.85rem; transition: var(--transition); padding: 4px; }
+    .cart-item-remove:hover { color: #c0392b; }
+    .cart-footer { padding: 20px 28px 28px; border-top: 1px solid rgba(30, 86, 159, 0.08); }
+    .cart-total { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; font-weight: 400; color: var(--brand-blue); font-size: 1.1rem; }
+    .cart-total .total-amount { font-size: 1.4rem; font-weight: 500; }
+    .cart-footer .btn { width: 100%; }
+
+    /* ---------- FOOTER ---------- */
+    .footer {
+      background: linear-gradient(135deg, rgba(30, 86, 159, 0.95), rgba(22, 74, 138, 0.98));
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: rgba(255, 255, 255, 0.85);
+      padding: 56px 0 36px; margin-top: 60px; border-top: 1px solid rgba(255, 255, 255, 0.08);
+      position: relative; z-index: 1;
+    }
+    .footer-container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 40px; }
+    .footer-brand p { max-width: 280px; margin-top: 14px; font-size: 0.95rem; color: rgba(255, 255, 255, 0.65); font-weight: 300; }
+    .footer-brand .logo-container i { color: var(--brand-cream); }
+    .footer-brand .logo-text.english { background: none; -webkit-text-fill-color: white; color: white; }
+    .footer-links { display: flex; gap: 64px; flex-wrap: wrap; }
+    .footer-col h4 { color: white; margin-bottom: 18px; font-weight: 400; font-size: 1rem; letter-spacing: 0.5px; }
+    .footer-col a { display: block; color: rgba(255, 255, 255, 0.65); text-decoration: none; margin-bottom: 12px; font-size: 0.95rem; transition: var(--transition); font-weight: 300; }
+    .footer-col a:hover { color: var(--brand-cream); transform: translateX(4px); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.08); margin-top: 44px; padding-top: 28px;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+      font-size: 0.9rem; color: rgba(255, 255, 255, 0.5); font-weight: 300;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero-content h1 { font-size: 2.8rem; }
+      .hero-content p { margin-left: auto; margin-right: auto; }
+      .buy-layout { grid-template-columns: 1fr; gap: 40px; }
+      .buy-image { position: static; max-width: 480px; margin: 0 auto; }
+      .nature-strip { grid-template-columns: 1fr; max-width: 400px; margin: 40px auto; }
+      .features-grid { grid-template-columns: 1fr; gap: 32px; }
+      .testimonial-blend { grid-template-columns: 1fr; gap: 24px; }
+      .mission-story-layout, .sustain-grid { grid-template-columns: 1fr; gap: 40px; }
+      .sustain-stats { grid-template-columns: 1fr; gap: 24px; }
+      .nav-container { flex-direction: column; align-items: stretch; }
+      .nav-links { justify-content: center; }
+      .footer-container { flex-direction: column; }
+      .footer-links { gap: 32px; }
+      h1 { font-size: 2.4rem; }
+      .navbar { top: 8px; width: calc(100% - 24px); padding: 8px 16px; }
+      .cart-drawer { width: 100%; max-width: 100%; right: -100%; }
+      .stats-blend { flex-direction: column; align-items: center; }
+      .sustain-lush-bg { padding: 0; }
+    }
+
+    @media (max-width: 480px) {
+      h1 { font-size: 2rem; }
+      .hero-content h1 { font-size: 2.2rem; }
+      .hero-main-title-chinese { font-size: 1.8rem; }
+      .nav-links a { padding: 8px 12px; font-size: 0.85rem; }
+      .btn { padding: 12px 24px; }
+      .mission-quote p { font-size: 1.3rem; }
+      .warm-quote-section .warm-quote { font-size: 1.6rem; }
+      .buy-details h1 { font-size: 1.8rem; }
+      .color-swatches { gap: 12px; }
+      .swatch { width: 44px; height: 44px; }
+      .logo-text { font-size: 1.4rem; }
+      .logo-text.chinese { font-size: 1.3rem; }
+      .logo-text-wrapper { width: 85px; height: 28px; }
+      .floating-checkout-btn { width: 90%; justify-content: center; padding: 14px 20px; }
+      .sustain-pledge { padding: 24px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+      body::before, body::after, .hero-visual, .buy-image, .nature-img, .mission-story-image { animation: none; }
+    }
+
+    /* ---------- SOFTER, MORE ORGANIC MOTION ---------- */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
+      transition: opacity 1.05s cubic-bezier(.22,1,.36,1),
+                  transform 1.05s cubic-bezier(.22,1,.36,1);
+      will-change: opacity, transform;
+    }
+    .reveal.visible { opacity: 1; transform: translate3d(0,0,0); }
+    .reveal-delay-1 { transition-delay: .08s; }
+    .reveal-delay-2 { transition-delay: .16s; }
+    .reveal-delay-3 { transition-delay: .24s; }
+    .feature-item, .testimonial-item { transition: background-color .45s ease, box-shadow .45s ease, border-color .45s ease; }
+    .feature-item:hover, .testimonial-item:hover { transform: none; }
+    .feature-item i { transition: transform .55s cubic-bezier(.2,.8,.2,1), background-color .4s ease; }
+    .feature-item:hover i { transform: translateY(-3px) scale(1.035); }
+    .buy-image {
+      overflow: visible !important;
+      border: 0 !important;
+      border-radius: 0 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      animation: none !important;
+      position: sticky;
+    }
+    .product-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      display: grid;
+      place-items: center;
+      perspective: 1200px;
+      isolation: isolate;
+      background: transparent;
+    }
+    .product-stage-glow {
+      position: absolute;
+      width: 72%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(117,187,180,.16), rgba(117,187,180,0) 70%);
+      filter: blur(28px);
+      z-index: -1;
+      animation: glowBreathe 7s ease-in-out infinite alternate;
+    }
+    @keyframes glowBreathe { from { transform: scale(.92); opacity: .55; } to { transform: scale(1.08); opacity: .95; } }
+    .product-stage img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: transparent !important;
+      filter: drop-shadow(0 24px 24px rgba(22,42,63,.13));
+      transform: rotateY(0deg) scale(1);
+      opacity: 1;
+      transition: opacity .22s ease, transform .72s cubic-bezier(.2,.8,.2,1), filter .4s ease;
+      cursor: default;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .color-options { display:flex; gap:14px; align-items:flex-start; flex-wrap:wrap; margin:18px 0 24px; }
+    .color-option {
+      width: 94px; padding: 8px 7px 10px; border: 1px solid transparent; border-radius: 18px;
+      background: rgba(255,255,255,.34); color: var(--text-muted); cursor:pointer;
+      display:flex; flex-direction:column; align-items:center; gap:5px;
+      font: inherit; font-size:.82rem; transition: background .35s ease, border-color .35s ease, transform .35s ease, box-shadow .35s ease;
+    }
+    .color-option img { width:78px; height:48px; object-fit:contain; background:transparent; filter:drop-shadow(0 5px 5px rgba(20,35,50,.10)); }
+    .color-option .color-dot { width:13px; height:13px; border-radius:50%; background:var(--swatch); border:1px solid rgba(0,0,0,.08); }
+    .color-option:hover { transform:translateY(-3px); background:rgba(255,255,255,.65); }
+    .color-option.selected { border-color:rgba(30,86,159,.34); background:rgba(255,255,255,.68); color:var(--brand-blue); box-shadow:0 8px 22px rgba(30,86,159,.09); }
+    .zoom-hint { text-align:center; font-size:.78rem; color:var(--text-muted); opacity:.75; margin-top:-8px; }
+    @media(max-width:960px) {
+      .buy-image { position:relative !important; max-width:560px; }
+    }
+    @media(prefers-reduced-motion:reduce) {
+      .reveal { transform:none; }
+      .product-stage-glow { animation:none; }
+    }
+
+
+    .feature-item {
+      padding: 22px 24px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.22);
+      border: 1px solid rgba(255,255,255,.32);
+      transition: background .55s ease, border-color .55s ease, box-shadow .55s ease;
+    }
+    .feature-item:hover {
+      background: rgba(255,255,255,.48);
+      border-color: rgba(117,187,180,.25);
+      box-shadow: 0 14px 34px rgba(30,86,159,.06);
+    }
+    .feature-item i {
+      border-radius: 50%;
+      animation: none !important;
+      flex: 0 0 auto;
+    }
+    .testimonial-item {
+      border-radius: 0 22px 22px 0;
+      padding: 26px 24px;
+      background: rgba(255,255,255,.20);
+      border-left-width: 2px;
+    }
+    .testimonial-item:hover {
+      background: rgba(255,255,255,.42);
+      box-shadow: 0 12px 30px rgba(30,86,159,.055);
+    }
+    .nature-strip .nature-img,
+    .mission-story-image { animation: none !important; }
+
+  </style>
+<link rel="stylesheet" href="refresh.css">
+<script type="module" src="silk.js"></script>
+<script src="splash.js" defer></script>
+<script src="image-frame.js"></script>
+<script src="page-layout.js" defer></script>
+<script src="star-border.js" defer></script>
+</head>
+<body>
+  <div id="welcome" class="welcome" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-content">
+      <p class="eyebrow" data-edit="splash-brand" data-en="iCARE" data-zh="iCARE">iCARE</p>
+      <h1 id="welcomeTitle" data-edit="splash-title" data-en="Ready to relax?" data-zh="准备好放松了吗？">Ready to relax?</h1>
+      <p data-edit="splash-description" data-en="Take a breath. A little comfort is waiting on the other side." data-zh="深呼吸。让我们一起享受片刻舒适。">Take a breath. A little comfort is waiting on the other side.</p>
+      <button class="btn" type="button" id="enterSite" data-edit="splash-enter" data-en="Enter iCARE" data-zh="进入 iCARE">Enter iCARE</button>
+    </div>
+  </div>
+  <noscript><style>html.splash-pending{overflow:auto}html.splash-pending #welcome{display:none}html.splash-pending body>:not(#welcome){visibility:visible}</style></noscript>
+  <dialog id="commercial-dialog" aria-labelledby="commercial-title">
+    <button id="commercial-close" type="button" aria-label="Close commercial">×</button>
+    <h2 id="commercial-title" data-edit="commercial-title" data-en="The iCARE film" data-zh="iCARE 品牌短片">The iCARE film</h2>
+    <p id="commercial-placeholder" data-edit="commercial-placeholder" data-en="Our commercial is coming soon." data-zh="我们的品牌短片即将上线。">Our commercial is coming soon.</p>
+    <video id="commercial-player" controls playsinline preload="none" hidden></video>
+  </dialog>
+
+  <!-- ========== NAVIGATION BAR ========== -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo-container" data-page="home" aria-label="iCARE">
+        <div class="logo-text-wrapper">
+          <span class="logo-text english logo-art" id="logoEnglish"><img src="assets/icare-logo-color.webp" alt=""></span>
+          <span class="logo-text chinese" id="logoChinese">爱可护</span>
+        </div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li class="nav-pill" id="navPill" aria-hidden="true"></li>
+        <li><a href="#" class="nav-link active" data-page="home" data-edit="3a78695388b38b" data-en="Home" data-zh="首页">Home</a></li>
+        <li><a href="#" class="nav-link" data-page="mission" data-edit="15071e06f8176c" data-en="Our Mission" data-zh="我们的使命">Our Mission</a></li>
+        <li><a href="#" class="nav-link" data-page="buy" data-edit="ee7da936b5cb29" data-en="Store" data-zh="商店">Store</a></li>
+        <li><a href="#" class="nav-link" data-page="sustainability" data-edit="3d21775cd60083" data-en="Sustainability" data-zh="可持续发展">Sustainability</a></li>
+        <li><a href="index.html?page=team" class="nav-link" data-page="team" data-edit="72271dec619e07" data-en="Meet the Team" data-zh="认识团队">Meet the Team</a></li>
+        <li><a class="icon-btn hub-link" href="hub.html" aria-label="Refresh Hub" title="Refresh Hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M20 4c-7 0-13 2-13 9a5 5 0 0 0 5 5c7 0 8-8 8-14ZM4 20c4-5 7-7 11-10" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li>
+          <!-- Language Toggle Button -->
+          <button class="icon-btn" id="langToggle" aria-label="Toggle Language">
+            <i aria-hidden="true">文</i>
+          </button>
+        </li>
+        <li>
+          <button class="icon-btn" id="cartBtn" aria-label="Open cart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M5 8h14l1 12H4L5 8Z" stroke-linejoin="round"/><path d="M9 10V7a3 3 0 0 1 6 0v3" stroke-linecap="round"/></svg>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ========== FLOATING CHECKOUT BUTTON ========== -->
+  <button class="floating-checkout-btn" id="floatingCheckoutBtn" onclick="document.getElementById('cartBtn').click();">
+    <i class="fas fa-shopping-bag"></i>
+    <span data-edit="c286e02d142e34" data-en="Proceed to Checkout" data-zh="去结算">Proceed to Checkout</span>
+  </button>
+
+  <!-- ========== CART DRAWER ========== -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3 data-edit="ef87a045abaf0a" data-en="Your bag" data-zh="你的购物袋">Your bag</h3>
+      <button class="cart-close" id="cartClose" aria-label="Close cart"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <!-- Cart content injected via JS -->
+    </div>
+    <div class="cart-footer" id="cartFooter" style="display:none;">
+      <div class="cart-total">
+        <span data-edit="8c0f2cb34079ed" data-en="Subtotal" data-zh="小计">Subtotal</span>
+        <span class="total-amount" id="cartTotal">¥0</span>
+      </div>
+      <button class="btn star-border-btn" id="checkoutBtn" onclick="alert('🌿 Thank you! This is a demo checkout. Your iCARE mask will be on its way soon.');">
+        <canvas class="star-canvas" aria-hidden="true"></canvas>
+        <span data-edit="9d0277a31e8751" data-en="Proceed to checkout" data-zh="去结算">Proceed to checkout</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main class="container">
+
+    <!-- ---------- HOME PAGE ---------- -->
+    <section id="home" class="page active" data-layout-group="home">
+
+      <!-- Hero -->
+      <div class="hero reveal" id="home-hero" data-layout-item="home-hero" data-layout-group="home-hero">
+        <div class="hero-content" data-layout-item="hero-content" data-layout-group="hero-copy">
+          <div class="eyebrow" data-edit="46183dcaf67838" data-layout-item="46183dcaf67838" data-en="THE FOLDABLE EYE MASK" data-zh="折叠眼罩">THE FOLDABLE EYE MASK</div>
+          <h1 data-layout-item="hero-headline">
+            <span class="hero-main-title" data-edit="fd4f4dfc40ba77" data-en="We wear, because we care." data-zh="因为关爱，所以佩戴。">We wear, because we care.</span>
+            <span class="hero-main-title-chinese chinese-text" data-edit="f8e453d9cb9175" data-en="冷暖之间 爱护每一刻" data-zh="冷暖之间 爱护每一刻">冷暖之间 爱护每一刻</span>
+          </h1>
+          <p data-edit="9cb4503771be7c" data-layout-item="9cb4503771be7c" data-en="iCARE redefines eye comfort. Switch from soothing warmth to refreshing cool in seconds — with a mask that folds flat and fits your life." data-zh="iCARE 重新定义眼部舒适。只需几秒钟，即可从舒缓温暖切换到清爽冰凉——我们的折叠眼罩完美贴合你的生活。">
+            iCARE redefines eye comfort. Switch from soothing warmth to refreshing cool in seconds — with a mask that folds flat and fits your life.
+          </p>
+          <div data-layout-item="hero-actions" style="display: flex; gap: 16px; flex-wrap: wrap;">
+            <a href="#" class="btn star-border-btn" data-page="buy" id="heroShopBtn">
+              <canvas class="star-canvas" aria-hidden="true"></canvas>
+              <span data-edit="577cd73eff93dd" data-en="Shop masks" data-zh="购买眼罩">Shop masks</span>
+            </a>
+            <button id="commercial-open" class="btn btn-outline" type="button" aria-haspopup="dialog"><span aria-hidden="true">▷</span><span data-edit="commercial-button" data-en="Watch our commercial" data-zh="观看品牌短片">Watch our commercial</span></button>
+          </div>
+        </div>
+        <div class="hero-visual" id="hero-visual" data-layout-item="hero-visual">
+          <!-- Image 3: Lifestyle -->
+          <img src="assets/icare-lifestyle.webp" alt="A person resting in an iCARE eye mask" fetchpriority="high">
+          <span class="hero-light" aria-hidden="true"></span>
+          <button class="hero-focus" id="hero-focus" type="button" aria-label="Zoom into the lifestyle photo" aria-pressed="false">+</button>
+        </div>
+      </div>
+
+      <section class="material reveal" aria-labelledby="materialTitle" data-layout-item="material">
+        <button type="button" class="silk-sample" aria-label="Send a ripple through the silk">
+          <canvas class="silk-canvas" aria-hidden="true"></canvas>
+        </button>
+        <div class="material-copy" data-layout-group="material-copy">
+          <div class="eyebrow" data-edit="e677b964947e08" data-layout-item="e677b964947e08" data-en="THE MATERIAL" data-zh="面料">THE MATERIAL</div>
+          <h2 id="materialTitle" data-edit="81d71c440b041f" data-layout-item="81d71c440b041f" data-en="Silk, up close." data-zh="近看柔滑丝绸。">Silk, up close.</h2>
+          <p data-edit="bd350c234fe500" data-layout-item="bd350c234fe500" data-en="Light beige silk with a smooth finish and a soft sheen. A closer look reveals how the weave catches the light." data-zh="浅米色丝绸触感细腻，泛着柔和光泽。近看可见光线在织纹间流转。">Light beige silk with a smooth finish and a soft sheen. A closer look reveals how the weave catches the light.</p>
+          <p class="material-hint" data-edit="8ca6b11c08bd1b" data-layout-item="8ca6b11c08bd1b" data-en="Move over the silk to follow the light. Tap or click to send a ripple." data-zh="移动指针感受光泽，点击或轻触泛起涟漪。">Move over the silk to follow the light. Tap or click to send a ripple.</p>
+        </div>
+      </section>
+      <!-- Product Features Grid -->
+      <div class="product-features reveal" data-layout-item="product-features">
+        <h2 data-edit="abe719d41347ef" data-en="One wearable system, <em>four ideas</em>" data-zh="一款可穿戴系统，<em>四大理念</em>">One wearable system, <em>four ideas</em></h2>
+        <div class="features-grid">
+          <div class="feature-item reveal-delay-1">
+            <i class="fas fa-eye"></i>
+            <div>
+              <h4 data-edit="f2037f48db2c28" data-en="Contoured eye mask" data-zh="立体眼罩">Contoured eye mask</h4>
+              <p data-edit="49e4b892b35d88" data-en="Shaped to fit your face so it doesn’t press against your eyes." data-zh="根据面部轮廓设计，不会压迫你的眼睛。">Shaped to fit your face so it doesn’t press against your eyes.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal-delay-2">
+            <i class="fas fa-head-side-virus"></i>
+            <div>
+              <h4 data-edit="209d5b0f4c7089" data-en="Extended forehead &amp; temple zone" data-zh="加长额头与太阳穴区域">Extended forehead &amp; temple zone</h4>
+              <p data-edit="1b3bcf5d0f5416" data-en="Covers your forehead and temples to give you heat or cold relief right where it hurts." data-zh="覆盖额头和太阳穴，在最需要的地方提供冷热缓解。">Covers your forehead and temples to give you heat or cold relief right where it hurts.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal-delay-3">
+            <i class="fas fa-sliders-h"></i>
+            <div>
+              <h4 data-edit="468515dd3a12b2" data-en="Slim side straps" data-zh="纤细侧边绑带">Slim side straps</h4>
+              <p data-edit="3c33a16c1439da" data-en="Thin, flat straps that stay comfortable even if you sleep on your side." data-zh="细平绑带，即使侧睡也依然舒适。">Thin, flat straps that stay comfortable even if you sleep on your side.</p>
+            </div>
+          </div>
+          <div class="feature-item reveal-delay-3">
+            <i class="fas fa-sync-alt"></i>
+            <div>
+              <h4 data-edit="9a84cc6739c324" data-en="Swappable thermal packs" data-zh="可替换冷热敷包">Swappable thermal packs</h4>
+              <p data-edit="76a739bd986eda" data-en="Includes reusable hot-and-cold packs that are eco-friendly and easy to switch out." data-zh="包含环保可重复使用的冷热敷包，更换方便。">Includes reusable hot-and-cold packs that are eco-friendly and easy to switch out.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Warm Quote -->
+      <div class="warm-quote-section reveal" data-layout-item="warm-quote-section">
+        <p class="warm-quote" data-edit="ccba237073b4f0" data-en="“A quiet ritual for <em>tired eyes</em> — warmth when you need it, cool when you don’t.”" data-zh="“为<em>疲惫双眼</em>准备的宁静仪式——需要时给予温暖，不需要时带来清凉。”">
+          “A quiet ritual for <em>tired eyes</em> — warmth when you need it, cool when you don’t.”
+        </p>
+      </div>
+
+      <!-- Stats (Floating) -->
+      <div class="stats-blend reveal" data-layout-item="stats-blend">
+        <div class="stat-item">
+          <div class="stat-number" data-edit="home-stat-thermal" data-en="2-in-1" data-zh="二合一">2-in-1</div>
+          <div class="stat-label" data-edit="40abd022b810aa" data-en="heating &amp; cooling" data-zh="冷热双效">heating &amp; cooling</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-edit="home-stat-fold" data-en="1.2 cm" data-zh="1.2 厘米">1.2 cm</div>
+          <div class="stat-label" data-edit="9755853194a9dd" data-en="folds flat" data-zh="折叠平整">folds flat</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-edit="home-stat-reuse" data-en="100%" data-zh="100%">100%</div>
+          <div class="stat-label" data-edit="fcc352ded86113" data-en="reusable" data-zh="可重复使用">reusable</div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="cta-section reveal" data-layout-item="cta-section">
+        <h2 style="font-size: 2rem;" data-edit="175e691684e5f9" data-en="Ready to <em>feel the difference</em>?" data-zh="准备好<em>感受不同</em>了吗？">Ready to <em>feel the difference</em>?</h2>
+        <p data-edit="bf1e254a20e4f3" data-en="Join the iCARE community and bring comfort to your everyday." data-zh="加入 iCARE 社区，为你的每一天带来舒适。">Join the iCARE community and bring comfort to your everyday.</p>
+        <a href="#" class="btn btn-accent star-border-btn" data-page="buy" id="ctaShopBtn" style="padding: 16px 48px;">
+          <canvas class="star-canvas" aria-hidden="true"></canvas>
+          <span data-edit="8b9cb1b7a3fc77" data-en="Shop now" data-zh="立即选购">Shop now</span>
+        </a>
+      </div>
+
+      <section class="home-image-strip" hidden data-layout-item="home-image-strip"><img data-image="home-wide-image" alt="" hidden></section>
+    </section>
+
+    <!-- ---------- OUR MISSION PAGE ---------- -->
+    <section id="mission" class="page" data-layout-group="mission">
+      
+      <div data-layout-item="mission-intro"><h1 class="reveal" data-edit="title-mission" data-en="Our Mission" data-zh="我们的使命">Our Mission</h1>
+      <p class="subhead reveal" data-edit="4bb5605dfc5c30" data-en="We believe eye care should be simple, effective, and kind to the planet." data-zh="我们相信眼部护理应该简单、有效，并且对地球友好。">We believe eye care should be simple, effective, and kind to the planet.</p></div>
+
+      <div class="mission-core-text reveal" data-layout-item="mission-core-text" data-layout-group="mission-copy">
+        <p data-edit="a3a4b9dacc1c6c" data-layout-item="a3a4b9dacc1c6c" data-en="iCARE’s mission is to make every day life for you as comfortable as possible. Focusing on your eyes and forehead, we provide soothing, adjustable, heating and cooling eye masks for daily use." data-zh="iCARE 的使命是让您的日常生活尽可能舒适。我们专注于您的眼睛和额头，提供舒缓、可调节的冷热敷眼罩供日常使用。">
+          iCARE’s mission is to make every day life for you as comfortable as possible. Focusing on your eyes and forehead, we provide soothing, adjustable, heating and cooling eye masks for daily use.
+        </p>
+        <p data-edit="6c7ac78e38a654" data-layout-item="6c7ac78e38a654" data-en="Along with comfort, iCARE also prioritizes keeping our earth a green environment. Your eye masks are fully sustainable, along with the reusable heating and cooling packs." data-zh="除了舒适，iCARE 也优先考虑保持地球的绿色环境。您的眼罩以及可重复使用的冷热敷包都是完全可持续的。">
+          Along with comfort, iCARE also prioritizes keeping our earth a green environment. Your eye masks are fully sustainable, along with the reusable heating and cooling packs.
+        </p>
+      </div>
+
+      <div class="mission-quote reveal" data-layout-item="mission-quote">
+        <p>
+          <span data-edit="d9c55f18790e9f" data-en="To bring comfort to every pair of eyes, without compromise — for people and planet." data-zh="为每一双眼睛带来舒适，毫不妥协——为了人类与地球。">To bring comfort to every pair of eyes, without compromise — for people and planet.</span>
+        </p>
+      </div>
+
+      <div class="mission-story-layout reveal" data-layout-item="mission-story-layout" data-layout-group="mission-story-layout">
+        <div class="mission-story-image" data-layout-item="mission-story-image"><img src="assets/mission-shadow.webp" alt="A plant casting shadows across a sunlit wall" loading="lazy"></div>
+        <div class="mission-story-text" data-layout-item="mission-story-text" data-layout-group="story-copy">
+          <h2 data-edit="3fb76449c0762d" data-layout-item="3fb76449c0762d" data-en="Our Story" data-zh="我们的故事">Our Story</h2>
+          <p data-edit="972e6bddffaf0e" data-layout-item="972e6bddffaf0e" data-en="You might be wondering how iCARE came to be. It all started when our team realised that many people didn’t have a source of comfort we could always turn to when you feel stressed. So we did some brainstorming and came to the idea of silk eye masks with a foldable flap that covers the forehead; The eye mask and the forehead flap would have slots to insert either a heating pack or a cooling pack, which are reusable." data-zh="您可能想知道 iCARE 是如何诞生的。这一切都始于我们的团队意识到，许多人在感到压力时，并没有一个可以随时寻求安慰的来源。因此，我们进行了一些头脑风暴，想到了带有覆盖额头的可折叠翻盖的真丝眼罩；眼罩和额头翻盖都有插槽，可以插入可重复使用的加热包或冷却包。">
+            You might be wondering how iCARE came to be. It all started when our team realised that many people didn’t have a source of comfort we could always turn to when you feel stressed. So we did some brainstorming and came to the idea of silk eye masks with a foldable flap that covers the forehead; The eye mask and the forehead flap would have slots to insert either a heating pack or a cooling pack, which are reusable.
+          </p>
+          <p data-edit="c1d8e4c117de13" data-layout-item="c1d8e4c117de13" data-en="This is the reason iCARE was created: to make wellness and health comfortable, portable, optimisable and customisable to your liking." data-zh="这就是 iCARE 被创造出来的原因：让健康和保健变得舒适、便携、可优化，并可根据您的喜好进行定制。">
+            This is the reason iCARE was created: to make wellness and health comfortable, portable, optimisable and customisable to your liking.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- BUY PAGE ---------- -->
+    <section id="buy" class="page" data-layout-group="buy">
+      <div data-layout-item="buy-intro"><h1 class="reveal" data-edit="3a5373cd82d72c" data-en="The iCARE mask" data-zh="iCARE 眼罩">The iCARE mask</h1>
+      <p class="subhead reveal" data-edit="b7752787c691c0" data-en="One mask, endlessly adaptable. Choose from three calming colours, with a soft foldable design for soothing comfort wherever you need it." data-zh="一款眼罩，无限适应。三种舒缓配色，柔软可折叠设计，随时随地带来舒适体验。">One mask, endlessly adaptable. Choose from three calming colours, with a soft foldable design for soothing comfort wherever you need it.</p></div>
+
+      <div class="buy-layout" data-layout-item="buy-layout" data-layout-group="buy-layout">
+        <div class="buy-image reveal" data-layout-item="buy-image">
+          <button class="product-stage" id="productStage" type="button" aria-label="Show back of eye mask" aria-controls="viewLabel">
+            <span class="product-rotor">
+              <img id="productImage" src="assets/icare-mask-front.webp" alt="" class="product-front">
+              <img id="productBack" src="assets/icare-mask-back.webp" alt="" class="product-back">
+            </span>
+          </button>
+          <p class="zoom-hint"><span id="viewLabel" aria-live="polite">Front view</span> · <span data-edit="09b8d1a0983caa" data-en="Tap or click the mask to turn it" data-zh="点击或轻触眼罩翻转">Tap or click the mask to turn it</span></p>
+        </div>
+
+        <div class="buy-details reveal-delay-1" data-layout-item="buy-details" data-layout-group="store-copy">
+          <h1 style="font-size: 2.2rem; margin-bottom: 4px;" data-edit="8cfb14a9f26c71" data-layout-item="8cfb14a9f26c71" data-en="iCARE Foldable Eyemask" data-zh="iCARE 折叠眼罩">iCARE Foldable Eyemask</h1>
+          <p style="color: var(--text-muted); font-weight: 300; margin-bottom: 8px;" data-edit="da13d9c021f5f0" data-layout-item="da13d9c021f5f0" data-en="Heating &amp; cooling · folds to 1.2 cm" data-zh="冷热双效 · 折叠至 1.2 厘米">Heating &amp; cooling · folds to 1.2 cm</p>
+          
+          <div class="price"><span data-mask-price>¥288</span> <small>RMB</small></div>
+          
+          <p class="desc" data-edit="15ccc5571a6d51" data-layout-item="15ccc5571a6d51" data-en="A quiet ritual for tired eyes. Phase-change gel warms or cools in seconds. The soft, adjustable strap and ultra-slim fold make it the perfect companion for home, travel, or the studio." data-zh="为疲惫双眼准备的宁静仪式。相变凝胶在几秒钟内即可加热或冷却。柔软的调节绑带和超薄折叠设计，使其成为居家、旅行或工作室的完美伴侣。">
+            A quiet ritual for tired eyes. Phase-change gel warms or cools in seconds. The soft, adjustable strap and ultra-slim fold make it the perfect companion for home, travel, or the studio.
+          </p>
+
+          <div class="swatch-label" data-edit="5379a04b0efad2" data-layout-item="5379a04b0efad2" data-en="Choose your colour" data-zh="选择颜色">Choose your colour</div>
+          <div class="color-swatches color-options" id="colorSwatches">
+            <button class="color-option selected" type="button" data-color="Navy" aria-pressed="true">
+              <span class="color-dot" style="--swatch:#1d3b5e"></span><span data-edit="store-color-navy" data-en="Navy" data-zh="深蓝">Navy</span>
+            </button>
+            <button class="color-option" type="button" data-color="Sage" aria-pressed="false">
+              <span class="color-dot" style="--swatch:#829b83"></span><span data-edit="store-color-sage" data-en="Sage" data-zh="鼠尾草绿">Sage</span>
+            </button>
+            <button class="color-option" type="button" data-color="Sand" aria-pressed="false">
+              <span class="color-dot" style="--swatch:#b9a68a"></span><span data-edit="store-color-sand" data-en="Sand" data-zh="沙色">Sand</span>
+            </button>
+          </div>
+
+          <div class="buy-actions">
+            <button class="btn star-border-btn" id="addToCartBtn">
+              <canvas class="star-canvas" aria-hidden="true"></canvas>
+              <i class="fas fa-shopping-bag"></i> 
+              <span data-edit="e30ffdb89743fa" data-en="Add to bag" data-zh="加入购物袋">Add to bag</span><span data-mask-price>¥288</span>
+            </button>
+          </div>
+
+          <div class="buy-note">
+            <span><i class="fas fa-truck"></i> <span data-edit="7e266c5110cf85" data-en="Free carbon-neutral shipping" data-zh="免费碳中和配送">Free carbon-neutral shipping</span></span>
+            <span><i class="fas fa-undo"></i> <span data-edit="85a764fdb8409c" data-en="30-day trial" data-zh="30天试用期">30-day trial</span></span>
+            <span><i class="fas fa-shield-alt"></i> <span data-edit="d5bbe0d9fe53bb" data-en="2-year warranty" data-zh="2年保修">2-year warranty</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- SUSTAINABILITY PAGE ---------- -->
+    <section id="sustainability" class="page" data-layout-group="sustainability">
+      <div class="sustain-hero" data-layout-item="sustain-hero"><img src="assets/sustain-canopy.webp" alt="Sunlight coming through a green canopy" loading="lazy"><div class="sustain-hero-copy"><h1 class="reveal" data-edit="title-sustainability" data-en="Sustainability" data-zh="可持续发展">Sustainability</h1>
+      <p class="subhead reveal" data-edit="249115ec8bf78d" data-en="iCARE is designed to last. We’re committed to reducing waste, using recycled materials, and keeping our footprint light." data-zh="iCARE 经久耐用。我们致力于减少浪费，使用再生材料，并保持轻盈的足迹。">iCARE is designed to last. We’re committed to reducing waste, using recycled materials, and keeping our footprint light.</p></div></div>
+
+      <div class="sustain-lush-bg reveal" data-layout-item="sustain-lush-bg" data-layout-group="sustain-lush-bg">
+        
+        <!-- Pledge Section -->
+        <div class="sustain-pledge" data-layout-item="sustain-pledge" data-layout-group="sustain-pledge"><img class="pledge-photo" src="assets/sustain-palm.webp" alt="Palm fronds and shadows on a warm wall" loading="lazy" data-layout-item="pledge-photo"><div class="sustain-pledge-copy" data-layout-item="sustain-pledge-copy" data-layout-group="pledge-copy">
+          <h3 data-edit="a4227f303764ae" data-layout-item="a4227f303764ae" data-en="The iCARE Sustainability Pledge" data-zh="iCARE 可持续发展承诺">The iCARE Sustainability Pledge</h3>
+          <p data-edit="3d7625fd425d8b" data-layout-item="3d7625fd425d8b" data-en="At iCARE, we believe caring for yourself can go hand in hand with caring for our planet. Our eye masks, heating packs, and cooling packs are 100% reusable—made to be enjoyed again and again, rather than used once and thrown away. We’re committed to making thoughtful choices, creating products designed for repeated use, and continually looking for ways to reduce waste across our brand. Every time you reuse an iCARE product, you’re taking a small step toward a more mindful routine." data-zh="在 iCARE，我们相信关爱自己与关爱地球可以齐头并进。我们的眼罩、加热包和冷却包都是100%可重复使用的——旨在被反复享用，而不是用一次就扔掉。我们致力于做出深思熟虑的选择，创造专为重复使用而设计的产品，并不断寻找在我们品牌中减少浪费的方法。每次您重复使用 iCARE 产品时，您都在迈向更用心的生活方式。">
+            At iCARE, we believe caring for yourself can go hand in hand with caring for our planet. Our eye masks, heating packs, and cooling packs are 100% reusable—made to be enjoyed again and again, rather than used once and thrown away. We’re committed to making thoughtful choices, creating products designed for repeated use, and continually looking for ways to reduce waste across our brand. Every time you reuse an iCARE product, you’re taking a small step toward a more mindful routine.
+          </p>
+        </div>
+
+        </div><div class="sustain-grid" data-layout-item="sustain-grid" data-layout-group="sustain-grid">
+          <!-- Reusable Section -->
+          <div class="sustain-block scroll-glide" data-layout-item="sustain-block:1">
+            <i class="fas fa-sync-alt"></i>
+            <h3 data-edit="8ded2b384940a8" data-en="Reusable" data-zh="可重复使用">Reusable</h3>
+            <p data-edit="caadd3e6d5676a" data-en="Our eye masks, heating packs, and cooling packs are 100% reusable—they’re not designed for single use. With proper care, each product can be used again and again, making them a convenient option for your comfort and relaxation routine." data-zh="我们的眼罩、加热包和冷却包都是100%可重复使用的——它们并非为一次性使用而设计。通过适当的保养，每件产品都可以反复使用，使其成为您舒适放松日常的便捷选择。">
+              Our eye masks, heating packs, and cooling packs are 100% reusable—they’re not designed for single use. With proper care, each product can be used again and again, making them a convenient option for your comfort and relaxation routine.
+            </p>
+          </div>
+          
+          <div class="sustain-block scroll-glide" data-layout-item="sustain-block:2">
+            <i class="fas fa-tree"></i>
+            <h3 data-edit="d593d6d87dad75" data-en="Carbon-neutral shipping" data-zh="碳中和配送">Carbon-neutral shipping</h3>
+            <p data-edit="98a2706efc999c" data-en="We offset 100% of shipping emissions through verified reforestation projects. Plus, our packaging is plastic-free and made from FSC-certified paper." data-zh="我们通过经核实的植树造林项目抵消了100%的运输排放。此外，我们的包装不含塑料，由 FSC 认证的纸张制成。">
+              We offset 100% of shipping emissions through verified reforestation projects. Plus, our packaging is plastic-free and made from FSC-certified paper.
+            </p>
+          </div>
+        </div>
+
+        <div class="sustain-stats" data-layout-item="sustain-stats">
+          <div class="sustain-stat-item reveal-delay-1">
+            <div class="stat-number" data-edit="sustain-stat-content" data-en="72%" data-zh="72%">72%</div>
+            <div class="stat-label" data-edit="17ec302634c4d8" data-en="recycled content in mask shell" data-zh="眼罩外壳中的再生材料含量">recycled content in mask shell</div>
+          </div>
+          <div class="sustain-stat-item reveal-delay-2">
+            <div class="stat-number" data-edit="sustain-stat-reuse" data-en="100%" data-zh="100%">100%</div>
+            <div class="stat-label" data-edit="daf2e9ec47672d" data-en="plastic-free packaging" data-zh="无塑料包装">plastic-free packaging</div>
+          </div>
+          <div class="sustain-stat-item reveal-delay-3">
+            <div class="stat-number" data-edit="sustain-stat-life" data-en="2 yrs" data-zh="2 年">2 yrs</div>
+            <div class="stat-label" data-edit="75bbd6abcb9db8" data-en="average product lifespan" data-zh="平均产品寿命">average product lifespan</div>
+          </div>
+        </div>
+
+        <div class="sustain-cta reveal" data-layout-item="sustain-cta">
+          <h3><i class="fas fa-hand-holding-heart" style="color: #2e7d5e;"></i> <span data-edit="6c76fc38013923" data-en="Our ongoing promise" data-zh="我们持续的承诺">Our ongoing promise</span></h3>
+          <p data-edit="b35bf26322dfc5" data-en="We’re working toward a closed-loop system where every iCARE mask is returned, refurbished, and reused. Join our take-back program and receive 15% off your next order — because sustainability is a shared effort." data-zh="我们正在努力实现一个闭环系统，让每一个 iCARE 眼罩都能被回收、翻新和重复使用。加入我们的回收计划，即可获得下次订单15%的折扣——因为可持续发展需要共同努力。">
+            We’re working toward a closed-loop system where every iCARE mask is returned, refurbished, and reused. Join our take-back program and receive 15% off your next order — because sustainability is a shared effort.
+          </p>
+          <a href="#" class="btn btn-outline" style="margin-top: 24px; border-color: #2e7d5e; color: #2e7d5e;" onclick="alert('🌿 Thank you! Take-back program info will be sent to your email (demo).'); return false;" data-edit="2b5e15e280ef77" data-en="Join the take-back program" data-zh="加入回收计划">Join the take-back program</a>
+        </div>
+      </div>
+    </section>
+    <section id="team" class="page" data-layout-group="team">
+      <div class="team-intro reveal" data-layout-item="team-intro"><h1 data-edit="title-team" data-en="Meet the Team" data-zh="认识团队">Meet the Team</h1><p class="subhead" data-edit="f87df54b15c5da" data-en="The people behind iCARE." data-zh="iCARE 背后的团队。">The people behind iCARE.</p></div>
+      <div class="team-grid reveal" data-layout-item="team-grid"><article class="team-card"><div class="portrait"><span aria-hidden="true">JC</span><img data-image="portrait-jolie" alt="Jolie Chiu" hidden></div><h2 data-edit="008f095f6dc5d5" data-en="Jolie Chiu" data-zh="Jolie Chiu">Jolie Chiu</h2><p data-edit="57f0df0e3d01f3" data-en="CEO" data-zh="首席执行官">CEO</p></article><article class="team-card"><div class="portrait"><span aria-hidden="true">SA</span><img data-image="portrait-siena" alt="Siena Almeida" hidden></div><h2 data-edit="b05397c72bae87" data-en="Siena Almeida" data-zh="Siena Almeida">Siena Almeida</h2><p data-edit="524821c6b6c9a1" data-en="CFO" data-zh="首席财务官">CFO</p></article><article class="team-card"><div class="portrait"><span aria-hidden="true">CW</span><img data-image="portrait-cedric" alt="Cedric Wong" hidden></div><h2 data-edit="4737565124356f" data-en="Cedric Wong" data-zh="Cedric Wong">Cedric Wong</h2><p data-edit="591e962e7514d1" data-en="COO" data-zh="首席运营官">COO</p></article><article class="team-card"><div class="portrait"><span aria-hidden="true">IS</span><img data-image="portrait-imogen" alt="Imogen Sussex" hidden></div><h2 data-edit="ce03197fafc5e2" data-en="Imogen Sussex" data-zh="Imogen Sussex">Imogen Sussex</h2><p data-edit="d7edf1b99ed08f" data-en="CMO" data-zh="首席营销官">CMO</p></article><article class="team-card"><div class="portrait"><span aria-hidden="true">LM</span><img data-image="portrait-lucas" alt="Lucas Ma" hidden></div><h2 data-edit="c021e4dab60a52" data-en="Lucas Ma" data-zh="Lucas Ma">Lucas Ma</h2><p data-edit="5629e41431dbef" data-en="Head Product Designer" data-zh="首席产品设计师">Head Product Designer</p></article><article class="team-card"><div class="portrait"><span aria-hidden="true">AL</span><img data-image="portrait-ashton" alt="Ashton Lui" hidden></div><h2 data-edit="4a70ac898332cd" data-en="Ashton Lui" data-zh="Ashton Lui">Ashton Lui</h2><p data-edit="16ec4613f4bffa" data-en="IT Manager / Web Designer" data-zh="IT 经理 / 网页设计师">IT Manager / Web Designer</p></article></div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-container">
+        <div class="footer-brand">
+          <a href="#" class="logo-container" data-page="home" aria-label="iCARE">
+            <div class="logo-text-wrapper">
+              <span class="logo-text english logo-art"><img src="assets/icare-logo-white.webp" alt=""></span>
+            </div>
+          </a>
+          <p data-edit="3385701fc19dd1" data-en="Foldable heating &amp; cooling eyemask. Designed for comfort, built for the planet." data-zh="可折叠冷热敷眼罩。为舒适而设计，为地球而建造。">Foldable heating &amp; cooling eyemask. Designed for comfort, built for the planet.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h4 data-edit="d00aae6b7fbf77" data-en="Shop" data-zh="选购">Shop</h4>
+            <a href="#" data-page="buy" data-edit="33a48f2ccb8c36" data-en="The mask" data-zh="眼罩">The mask</a>
+            <a href="#" data-page="buy" data-edit="88c45d9e526c08" data-en="Colors" data-zh="颜色">Colors</a>
+          </div>
+          <div class="footer-col">
+            <h4 data-edit="be91940b79f469" data-en="Support" data-zh="支持">Support</h4>
+            <a href="#" onclick="alert('📧 hello@icare.example (demo)'); return false;" data-edit="2b5c3d26721ae9" data-en="Contact" data-zh="联系我们">Contact</a>
+            <a href="#" onclick="alert('📄 FAQ page (demo)'); return false;" data-edit="dbc468a14b601d" data-en="FAQ" data-zh="常见问题">FAQ</a>
+            <a href="#" onclick="alert('🔧 Warranty page (demo)'); return false;" data-edit="4b721747570ac4" data-en="Warranty" data-zh="保修">Warranty</a>
+          </div>
+          <div class="footer-col">
+            <h4 data-edit="641d1ef657bdfd" data-en="Follow" data-zh="关注我们">Follow</h4>
+            <a href="https://www.douyin.com/" class="social-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 2h3c.3 2.5 1.8 4 4 4.3v3a8 8 0 0 1-4-1.3v8a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3z"/></svg> Douyin</a>
+            <a href="https://www.xiaohongshu.com/" class="social-link"><svg viewBox="0 0 36 22" aria-hidden="true"><rect width="36" height="22" rx="5" fill="#ff2442"/><text x="18" y="15" text-anchor="middle" fill="white" font-size="9" font-weight="700">小红书</text></svg> RedNote</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-edit="f582c3ab050f6a" data-en="© 2025 iCARE — comfort, folded." data-zh="© 2025 iCARE — 舒适折叠。">© 2025 iCARE — comfort, folded.</span>
+        <span><span data-edit="42c6b818dcbcb4" data-en="Made with" data-zh="用">Made with</span> <i class="fas fa-heart" style="color: var(--brand-cream);"></i> <span data-edit="c2ad4b64d09445" data-en="for tired eyes" data-zh="为疲惫的双眼制作">for tired eyes</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========== SCRIPTS ========== -->
+  <script type="application/json" id="published-content">{"text":{"fd4f4dfc40ba77":{"en":"We wear, because we care.","zh":"冷暖之间，爱护每一刻。"},"85a764fdb8409c":{"en":"100% Reusable","zh":"100% 可重复使用"},"d9c55f18790e9f":{"en":"To bring comfort to every pair of eyes, without compromise.","zh":"给每一双眼睛带来安慰，毫不妥协。"},"hub-home":{"zh":"返回爱可护"},"46183dcaf67838":{"en":"THE FOLDABLE FOREHEAD EYE MASK","zh":"可折叠前额眼罩"},"da13d9c021f5f0":{"en":"Heating & cooling · folds out to forehead","zh":"加热和冷却 · 折叠到额头"},"8cfb14a9f26c71":{"en":"iCARE Foldable Forehaed Eyemask","zh":"iCare 可折叠眼罩"},"15ccc5571a6d51":{"en":"A quiet ritual for tired eyes. Reusable gel packs warms or cools within minutes and is slid into insertable slots of the mask. The soft, adjustable strap and ultra-slim fold make it the perfect companion for home, travel, or the office.","zh":"一个安静的仪式，适合疲惫的眼睛。 可重复使用的凝胶在几分钟内温暖或冷却，并滑入面罩的可插入槽中。 柔软、可调节的表带和超薄的折叠使其成为家庭、旅行或办公室的完美伴侣。"},"3a5373cd82d72c":{"en":"The iCARE Mask","zh":"iCare 面具"},"sustain-stat-life":{"zh":"10 岁以上","en":"10+ yrs"},"f87df54b15c5da":{"en":"The people behind iCARE's development.","zh":"iCare 发展背后的人。"},"9cb4503771be7c":{"zh":"爱可护重新定义眼部舒适。只需几秒钟，即可从舒缓温暖切换到清爽冰凉——我们的折叠眼罩完美贴合你的生活。"},"bf1e254a20e4f3":{"zh":"加入爱可护社区，为你的每一天带来舒适。"},"a3a4b9dacc1c6c":{"zh":"爱可护的使命是让您的日常生活尽可能舒适。我们专注于您的眼睛和额头，提供舒缓、可调节的冷热敷眼罩供日常使用。"},"6c7ac78e38a654":{"zh":"除了舒适，爱可护也优先考虑保持地球的绿色环境。您的眼罩以及可重复使用的冷热敷包都是完全可持续的。"},"a4227f303764ae":{"zh":"爱可护可持续发展承诺"},"249115ec8bf78d":{"zh":"爱可护旨在经久耐用。 我们致力于减少浪费并保持我们的足迹轻盈。","en":"iCARE is designed to last. We’re committed to reducing waste and keeping our footprint light."},"3d7625fd425d8b":{"zh":"在爱可护，我们相信关爱自己与关爱地球可以齐头并进。我们的眼罩、加热包和冷却包都是100%可重复使用的——旨在被反复享用，而不是用一次就扔掉。我们致力于做出深思熟虑的选择，创造专为重复使用而设计的产品，并不断寻找在我们品牌中减少浪费的方法。每次您重复使用爱可护产品时，您都在迈向更用心的生活方式。"},"hub-title":{"en":"Welcome to the Refresh Hub","zh":"欢迎来到刷新中心"},"splash-brand":{"en":"iCARE · 爱可护","zh":"iCARE 爱可护"},"ccba237073b4f0":{"en":"“A quiet ritual for tired eyes and minds.”","zh":"“疲惫的眼睛和思想的安静仪式。”"},"caadd3e6d5676a":{"en":"Our eye masks, heating packs, and cooling packs are 100% reusable—they’re not designed for single use. With proper care, each product can be used for more than a decade at pristine condition, making them a convenient option for your comfort and relaxation routine.","zh":"我们的眼罩、加热包和冷却包是 100% 可重复使用的——它们不是为一次性设计的。 经过适当的保养，每种产品都可以在原始状态下使用十多年，使它们成为您舒适和放松的便捷选择。"},"17ec302634c4d8":{"en":"reusable","zh":"可重复使用"},"sustain-stat-content":{"en":"100%","zh":"100%"},"b35bf26322dfc5":{"en":"iCARE is investigating and working towards ethical silk production. We acknowledge and understand that the harvesting of our silk takes thousands of silkworms to make a small amount of fabric. Our team is looking into other sustainable conventional silk alternatives, such as Peace silk or Ahimsa silk. As a company, we need to do better! ","zh":"iCare 正在研究并致力于道德丝绸生产。 我们承认并理解我们的丝绸的收获需要数千只蚕来制作少量的织物。 我们的团队正在研究其他可持续的传统丝绸替代品，例如 Peace Silk 或 Ahimsa Silk。 作为一家公司，我们需要做得更好！"},"2b5e15e280ef77":{"en":"Review our progress for an ethical tomorrow","zh":"回顾我们的进度，以获得道德明天"},"3385701fc19dd1":{"en":"Foldable heating & cooling forehead eyemask. Designed for comfort, built for the planet.","zh":"可折叠加热和冷却前额眼罩。 专为舒适而设计，专为地球而设计。"},"home-stat-fold":{"en":"1.7 cm","zh":"1.7 厘米"}},"images":{"portrait-siena":"assets/published-a697b3e7cdd3e77c4d0d.webp","portrait-cedric":"assets/published-b8121a6e19b1fdc08286.webp","portrait-imogen":"assets/published-aa01ca0cfbbac2a8107e.webp","portrait-lucas":"assets/published-ac7a8073406f6fcb0727.webp","portrait-ashton":"assets/published-b721b8346a5a11afeab9.webp","assets/hub-complete.webp":"assets/published-4497cd380206c05e9b8e.webp","portrait-jolie":"assets/published-ca4a89de41d751bd31af.webp","assets/mission-shadow.webp":"assets/published-dc380fabe25008695303.webp","home-wide-image":"assets/published-c7c4953312fe912e9c5c.webp","assets/sustain-palm.webp":"assets/published-e2efb0c164e6474d152d.webp","assets/sustain-canopy.webp":"assets/published-4b97580e632e3dc79b98.webp"},"format":{"fd4f4dfc40ba77":{},"f87df54b15c5da":{"align":"left"},"hub-title":{"leading_en":0.8},"3d21775cd60083":{},"15071e06f8176c":{},"4bb5605dfc5c30":{"weight":"500"},"6c7ac78e38a654":{},"a3a4b9dacc1c6c":{},"3fb76449c0762d":{"italic":false,"align":"left","size":2.8},"72271dec619e07":{},"249115ec8bf78d":{},"a4227f303764ae":{},"3d7625fd425d8b":{},"8ded2b384940a8":{},"title-mission":{},"title-sustainability":{},"title-team":{},"splash-title":{},"3a5373cd82d72c":{"align":"left"},"hub-finish":{"leading_en":0.8},"ccba237073b4f0":{"color":"#163c37"},"bf1e254a20e4f3":{},"d9c55f18790e9f":{"color":"#1e569f","italic":true}},"commercial":"assets/commercial.mp4","imageFrames":{"assets/mission-shadow.webp":{"y":50,"x":70,"fit":"cover"},"assets/sustain-palm.webp":{"x":50,"scale":100,"y":50},"home-wide-image":{"x":50,"scale":100,"y":65},"assets/sustain-canopy.webp":{"y":25,"x":50}},"priceCents":12500,"layout":{"home":["home-hero","material","product-features","warm-quote-section","home-image-strip","stats-blend","cta-section"],"hero-copy":["46183dcaf67838","hero-headline","9cb4503771be7c","hero-actions"]}}</script>
+  <script>
+    (function() {
+      // ----- 1. LANGUAGE TOGGLE FUNCTIONALITY -----
+      let currentLang = /(?:^|;\s*)icare-language=zh(?:;|$)/.test(document.cookie) ? 'zh' : 'en';
+      const initialContent = JSON.parse(document.querySelector('#published-content').textContent);
+      let editedText = initialContent.text || {};
+      let editedFormat = initialContent.format || {};
+      let editedImages = initialContent.images || {};
+      let imageFrames = initialContent.imageFrames || {};
+      let priceCents = initialContent.priceCents ?? 28800;
+      const money = cents => '¥' + (cents / 100).toFixed(cents % 100 ? 2 : 0);
+      const langToggleBtn = document.getElementById('langToggle');
+
+      function updateLanguage() {
+        const elements = document.querySelectorAll('[data-en][data-zh]');
+        
+        elements.forEach(el => {
+          const text = el.getAttribute(`data-${currentLang}`);
+          const edited = editedText[el.dataset.edit]?.[currentLang];
+          const format = editedFormat[el.dataset.edit] || {};
+          el.style.setProperty('--editor-leading', format['leading_' + currentLang] ?? format.leading ?? '');
+          el.style.setProperty('--editor-align', format.align || '');
+          el.style.setProperty('--editor-weight', format.weight || '');
+          el.style.setProperty('--editor-style', format.italic === undefined ? '' : format.italic ? 'italic' : 'normal');
+          el.style.setProperty('--editor-color', format.color || '');
+          el.style.setProperty('--editor-size', format.size ? format.size + 'rem' : '');
+          if (typeof edited === 'string') {
+            el.textContent = edited;
+            const length = [...edited].length;
+            if (el.matches('h1, h2, .hero-main-title, .nav-link')) {
+              const originalLength = [...el.dataset[currentLang].replace(/<[^>]+>/g, '')].length;
+              el.dataset.copySize = length > Math.max(90, originalLength * 3) ? 'compact'
+                : length > Math.max(26, originalLength * 1.6) ? 'condensed' : 'default';
+            }
+          } else if (text) {
+            delete el.dataset.copySize;
+            if (text.includes('<em>') || text.includes('<span') || text.includes('<i ')) {
+              el.innerHTML = text;
+            } else {
+              el.textContent = text;
+            }
+          }
+        });
+
+        document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+        
+
+        updateViewLabel();
+
+        // Recalculate pill position after text width changes
+        requestAnimationFrame(() => {
+          const active = document.querySelector('.nav-link.active');
+          if (active) positionPill(active);
+        });
+      }
+
+      langToggleBtn.addEventListener('click', () => {
+        currentLang = currentLang === 'en' ? 'zh' : 'en';
+        document.cookie = 'icare-language=' + currentLang + '; Path=' + new URL('./',location.href).pathname + '; SameSite=Lax; Max-Age=31536000';
+        updateLanguage();
+        updateCartUI();
+        
+        const icon = langToggleBtn.querySelector('i');
+        icon.textContent = currentLang === 'en' ? '文' : 'EN';
+        icon.style.transform = 'rotate(360deg)';
+        icon.style.transition = 'transform 0.5s ease';
+        setTimeout(() => {
+          icon.style.transform = 'rotate(0deg)';
+          icon.style.transition = 'none';
+        }, 500);
+      });
+
+      // ----- 2. LOGO SWITCHING ANIMATION (Every 7 seconds) -----
+      const logoEnglish = document.getElementById('logoEnglish');
+      const logoChinese = document.getElementById('logoChinese');
+      let isEnglish = true;
+
+      function swapLogo() {
+        if (isEnglish) {
+          logoEnglish.classList.remove('swap-in');
+          logoEnglish.classList.add('swap-out');
+          logoChinese.classList.remove('swap-out');
+          logoChinese.classList.add('swap-in');
+        } else {
+          logoChinese.classList.remove('swap-in');
+          logoChinese.classList.add('swap-out');
+          logoEnglish.classList.remove('swap-out');
+          logoEnglish.classList.add('swap-in');
+        }
+        isEnglish = !isEnglish;
+      }
+      
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(swapLogo, 7000);
+
+      // ----- 3. PAGE NAVIGATION + SLIDING PILL -----
+      const pages = {
+        home: document.getElementById('home'),
+        mission: document.getElementById('mission'),
+        buy: document.getElementById('buy'),
+        sustainability: document.getElementById('sustainability'),
+        team: document.getElementById('team')
+      };
+
+      const navLinks = document.querySelectorAll('.nav-link');
+      const allPageTriggers = document.querySelectorAll('[data-page]');
+      const navPill = document.getElementById('navPill');
+      const navLinksContainer = document.getElementById('navLinks');
+
+      function positionPill(activeLink) {
+        if (!navPill || !activeLink) return;
+        const containerRect = navLinksContainer.getBoundingClientRect();
+        const linkRect = activeLink.getBoundingClientRect();
+        
+        const left = linkRect.left - containerRect.left;
+        const width = linkRect.width;
+        
+        navPill.style.width = width + 'px';
+        navPill.style.height = linkRect.height + 'px';
+        navPill.style.transform = `translate(${left}px, ${linkRect.top - containerRect.top}px)`;
+        navPill.classList.add('ready');
+      }
+
+      function setActivePage(pageId) {
+        Object.values(pages).forEach(p => p.classList.remove('active'));
+        if (pages[pageId]) {
+          pages[pageId].classList.add('active');
+        } else {
+          pages.home.classList.add('active');
+          pageId = 'home';
+        }
+
+        let activeLink = null;
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          link.removeAttribute('aria-current');
+          if (link.getAttribute('data-page') === pageId) {
+            link.classList.add('active');
+            link.setAttribute('aria-current', 'page');
+            activeLink = link;
+          }
+        });
+
+        if (activeLink) positionPill(activeLink);
+
+        setTimeout(() => {
+          document.querySelectorAll('.page.active .reveal').forEach(el => {
+            el.classList.remove('visible');
+          });
+          setTimeout(() => {
+            document.querySelectorAll('.page.active .reveal').forEach(el => {
+              el.classList.add('visible');
+            });
+          }, 50);
+        }, 100);
+
+        window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      }
+
+      new ResizeObserver(() => positionPill(document.querySelector('.nav-link.active'))).observe(navLinksContainer);
+      document.fonts?.ready.then(() => positionPill(document.querySelector('.nav-link.active')));
+
+      const routes = { home: 'index.html', mission: 'index.html?page=mission', buy: 'index.html?page=store', sustainability: 'index.html?page=sustainability', team: 'index.html?page=team' };
+      const pageAtLocation = () => {
+        const page = new URL(location.href).searchParams.get('page') || 'home';
+        const route = page === 'store' ? 'buy' : page;
+        return Object.hasOwn(routes, route) ? route : 'home';
+      };
+      allPageTriggers.forEach(link => {
+        const page = link.dataset.page;
+        link.href = routes[page];
+        link.addEventListener('click', event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          if (pageAtLocation() !== page) history.pushState(null, '', routes[page]);
+          setActivePage(page);
+        });
+      });
+      window.addEventListener('popstate', () => setActivePage(pageAtLocation()));
+      setActivePage(pageAtLocation());
+      window.addEventListener('load', () => {
+        const active = document.querySelector('.nav-link.active');
+        if (active) positionPill(active);
+      });
+      
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          const active = document.querySelector('.nav-link.active');
+          if (active) positionPill(active);
+        }, 50);
+      });
+
+      // ----- 4. SCROLL REVEAL -----
+      const revealElements = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      revealElements.forEach(el => observer.observe(el));
+      const glideObserver = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('visible');
+          glideObserver.unobserve(entry.target);
+        }
+      }, {threshold: .15});
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.querySelectorAll('.scroll-glide').forEach(el => {
+          el.classList.add('will-glide');
+          glideObserver.observe(el);
+        });
+      }
+
+      setTimeout(() => {
+        document.querySelectorAll('.page.active .reveal').forEach(el => {
+          el.classList.add('visible');
+        });
+      }, 200);
+
+      // ----- 5. COLOR + FRONT/BACK PRODUCT EXPLORER -----
+      const colorOptions = document.querySelectorAll('.color-option');
+      const productImage = document.getElementById('productImage');
+      const productStage = document.getElementById('productStage');
+      const productBack = document.getElementById('productBack');
+      const viewLabel = document.getElementById('viewLabel');
+      let selectedColor = 'Navy';
+      let productSide = 'front';
+      const productImages = {
+        Navy: { front: 'assets/icare-mask-front.webp', back: 'assets/icare-mask-back.webp' },
+        Sage: { front: 'assets/icare-mask-sage-front.webp', back: 'assets/icare-mask-sage-back.webp' },
+        Sand: { front: 'assets/icare-mask-sand-front.webp', back: 'assets/icare-mask-sand-back.webp' }
+      };
+      const imageKey = path => path?.replace(/^\//, '');
+      const imageFrom = path => editedImages[imageKey(path)] || path;
+      const productCache = new Map();
+      function preloadProducts() {
+        Object.values(productImages).flatMap(Object.values).forEach(path => {
+          const source = imageFrom(path);
+          if (productCache.has(source)) return;
+          const img = new Image();
+          img.src = source;
+          productCache.set(source, img);
+          img.decode?.().catch(() => {});
+        });
+      }
+      preloadProducts();
+      function updateViewLabel() {
+        const back = productSide === 'back';
+        const chinese = currentLang === 'zh';
+        viewLabel.textContent = chinese ? (back ? '背面' : '正面') : (back ? 'Back view' : 'Front view');
+        productStage.setAttribute('aria-label', chinese
+          ? (back ? '查看眼罩正面' : '查看眼罩背面')
+          : (back ? 'Show front of eye mask' : 'Show back of eye mask'));
+      }
+      function updateProductImage() {
+        const images = productImages[selectedColor];
+        window.applyImageFrame(productImage, imageFrames[imageKey(images.front)]);
+        window.applyImageFrame(productBack, imageFrames[imageKey(images.back)]);
+        productImage.src = imageFrom(images.front);
+        productBack.src = imageFrom(images.back);
+        productStage.classList.toggle('is-reversed', productSide === 'back');
+        updateViewLabel();
+      }
+      colorOptions.forEach(option => {
+        option.addEventListener('click', () => {
+          colorOptions.forEach(item => {
+            item.classList.remove('selected');
+            item.setAttribute('aria-pressed', 'false');
+          });
+          option.classList.add('selected');
+          option.setAttribute('aria-pressed', 'true');
+          selectedColor = option.dataset.color;
+          updateProductImage();
+        });
+      });
+
+      productStage.addEventListener('click', () => {
+        productSide = productSide === 'front' ? 'back' : 'front';
+        updateProductImage();
+      });
+      // ----- 6. CART FUNCTIONALITY & PRICING -----
+      let cart = [];
+      const cartBtn = document.getElementById('cartBtn');
+      const cartDrawer = document.getElementById('cartDrawer');
+      const cartOverlay = document.getElementById('cartOverlay');
+      const cartClose = document.getElementById('cartClose');
+      const cartItemsEl = document.getElementById('cartItems');
+      const cartFooter = document.getElementById('cartFooter');
+      const cartTotal = document.getElementById('cartTotal');
+      const addToCartBtn = document.getElementById('addToCartBtn');
+      
+      const floatingBtn = document.getElementById('floatingCheckoutBtn');
+
+      function openCart() {
+        cartDrawer.classList.add('open');
+        cartOverlay.classList.add('open');
+      }
+
+      function closeCart() {
+        cartDrawer.classList.remove('open');
+        cartOverlay.classList.remove('open');
+      }
+
+      cartBtn.addEventListener('click', openCart);
+      cartClose.addEventListener('click', closeCart);
+      cartOverlay.addEventListener('click', closeCart);
+
+      function updateCartUI() {
+        const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+        cartBtn.setAttribute('aria-label', currentLang === 'zh'
+          ? `打开购物袋（${totalItems} 件商品）` : `Open bag (${totalItems} items)`);
+
+        if (cart.length === 0) {
+          cartItemsEl.innerHTML = `
+            <div class="cart-empty" id="cartEmpty">
+              <i class="fas fa-leaf"></i>
+              <p data-en="Your bag is quietly empty." data-zh="你的购物袋空空的。">Your bag is quietly empty.</p>
+              <p style="font-size:0.85rem; opacity:0.7;" data-en="Add a mask to begin your ritual." data-zh="添加一款眼罩，开始你的仪式。">Add a mask to begin your ritual.</p>
+            </div>`;
+          cartFooter.style.display = 'none';
+          floatingBtn.classList.remove('show');
+        } else {
+          cartFooter.style.display = 'block';
+          floatingBtn.classList.add('show');
+          
+          let html = '';
+          let grandTotal = 0;
+
+          cart.forEach((item, index) => {
+            const lineTotal = priceCents * item.qty;
+            grandTotal += lineTotal;
+
+            html += `
+              <div class="cart-item">
+                <div class="cart-item-img"><img src="${imageFrom(productImages[item.color].front)}" alt="${item.color} iCARE mask"></div>
+                <div class="cart-item-info">
+                  <h4 data-edit="88e6b7b4674334" data-en="iCARE Foldable Eyemask" data-zh="iCARE 折叠眼罩">iCARE Foldable Eyemask</h4>
+                  <div class="cart-color" data-edit="store-color-${item.color.toLowerCase()}" data-en="${item.color}" data-zh="${({Navy:'深蓝',Sage:'鼠尾草绿',Sand:'沙色'})[item.color]}">${item.color}</div>
+                  <div class="cart-price">${money(lineTotal)}</div>
+                </div>
+                <div class="cart-item-qty">
+                  <button onclick="window.updateQty(${index}, -1)">−</button>
+                  <span>${item.qty}</span>
+                  <button onclick="window.updateQty(${index}, 1)">+</button>
+                </div>
+                <button class="cart-item-remove" onclick="window.removeItem(${index})" aria-label="Remove item">
+                  <i class="fas fa-trash-alt"></i>
+                </button>
+              </div>`;
+          });
+          cartItemsEl.innerHTML = html;
+          cartItemsEl.querySelectorAll('.cart-item-img img').forEach((img, index) => {
+            window.applyImageFrame(img, imageFrames[imageKey(productImages[cart[index].color].front)]);
+          });
+          cartTotal.textContent = money(grandTotal);
+          
+          updateLanguage();
+        }
+      }
+
+      window.updateQty = function(index, delta) {
+        if (cart[index]) {
+          cart[index].qty += delta;
+          if (cart[index].qty <= 0) {
+            cart.splice(index, 1);
+          }
+          updateCartUI();
+        }
+      };
+
+      window.removeItem = function(index) {
+        cart.splice(index, 1);
+        updateCartUI();
+      };
+
+      addToCartBtn.addEventListener('click', function() {
+        const existing = cart.find(item => item.color === selectedColor);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({
+            color: selectedColor,
+            qty: 1
+          });
+        }
+
+        updateCartUI();
+        openCart();
+      });
+
+      updateCartUI();
+
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeCart();
+      });
+
+      const editableImages = [...document.querySelectorAll('img')]
+        .filter(img => img !== productImage && img !== productBack)
+        .map(img => {
+          const source = img.dataset.original || img.getAttribute('src');
+          if (source) img.dataset.original = source;
+          return {img, source, key:img.dataset.image};
+        });
+      const commercial = document.querySelector('#commercial-dialog');
+      const player = document.querySelector('#commercial-player');
+      const placeholder = document.querySelector('#commercial-placeholder');
+      document.querySelector('#commercial-open').addEventListener('click', () => commercial.showModal());
+      document.querySelector('#commercial-close').addEventListener('click', () => commercial.close());
+      commercial.addEventListener('close', () => player.pause());
+      function applyContent(content) {
+        editedText = content.text || {};
+        editedFormat = content.format || {};
+        editedImages = content.images || {};
+        imageFrames = content.imageFrames || {};
+        priceCents = content.priceCents ?? 28800;
+        document.querySelectorAll('[data-mask-price]').forEach(el => { el.textContent = money(priceCents); });
+        for (const {img, source, key} of editableImages) {
+          const id = key || imageKey(source);
+          const image = editedImages[id] || source;
+          window.applyImageFrame(img, imageFrames[id]);
+          if (image) img.src = image;
+          else img.removeAttribute('src');
+          if (key === 'home-wide-image') {
+            img.hidden = !image;
+            img.parentElement.hidden = !image && !document.documentElement.hasAttribute('data-visual-editor');
+          }
+          if (key?.startsWith('portrait-')) {
+            img.hidden = !image;
+            img.previousElementSibling.hidden = Boolean(image);
+          }
+        }
+        const video = content.commercial;
+        player.hidden = !video;
+        placeholder.hidden = Boolean(video);
+        if (video && player.getAttribute('src') !== video) player.src = video;
+        else if (!video) player.removeAttribute('src');
+        preloadProducts();
+        window.applyPageLayout?.(content.layout);
+        updateLanguage();
+        updateProductImage();
+        updateCartUI();
+      }
+      applyContent(initialContent);
+      document.addEventListener('DOMContentLoaded', () => window.applyPageLayout(initialContent.layout));
+      langToggleBtn.querySelector('i').textContent = currentLang === 'en' ? '文' : 'EN';
+      const heroVisual = document.querySelector('#hero-visual');
+      heroVisual.addEventListener('pointermove', event => {
+        const box = heroVisual.getBoundingClientRect();
+        heroVisual.style.setProperty('--light-x', (100 * (event.clientX - box.left) / box.width) + '%');
+        heroVisual.style.setProperty('--light-y', (100 * (event.clientY - box.top) / box.height) + '%');
+      });
+      const heroFocus = document.querySelector('#hero-focus');
+      heroFocus.addEventListener('click', () => {
+        const zoomed = heroFocus.getAttribute('aria-pressed') !== 'true';
+        heroFocus.setAttribute('aria-pressed', String(zoomed));
+        heroFocus.setAttribute('aria-label', zoomed ? 'Reset photo zoom' : 'Zoom into the lifestyle photo');
+        heroFocus.textContent = zoomed ? '−' : '+';
+        heroVisual.classList.toggle('is-zoomed', zoomed);
+      });
+      // ----- 7. STARBORDER EFFECT -----
+      document.addEventListener('DOMContentLoaded', () => {
+      const {initStarBorder, shopStars} = window;
+      const addToCartStar = document.getElementById('addToCartBtn');
+      if (addToCartStar) {
+        initStarBorder(addToCartStar, {
+          color: '#ffffff', trailColor: '#fff3c2', duration: 3.5,
+          thickness: 1.5, radius: 50, glow: 0.65, hover: 'lap',
+          sparkle: true, clickPulse: true, trailLength: 0.5
+        });
+      }
+
+      const checkoutStar = document.getElementById('checkoutBtn');
+      if (checkoutStar) {
+        initStarBorder(checkoutStar, {
+          color: '#ffffff', trailColor: '#fff3c2', duration: 3.5,
+          thickness: 1.5, radius: 50, glow: 0.65, hover: 'lap',
+          sparkle: true, clickPulse: true, trailLength: 0.5
+        });
+      }
+
+      const heroShopStar = document.getElementById('heroShopBtn');
+      if (heroShopStar) {
+        initStarBorder(heroShopStar, shopStars);
+      }
+
+      const ctaShopStar = document.getElementById('ctaShopBtn');
+      if (ctaShopStar) {
+        initStarBorder(ctaShopStar, {
+          color: '#1e569f', trailColor: '#ffffff', duration: 4,
+          thickness: 1.5, radius: 50, glow: 0.55, hover: 'lap',
+          sparkle: true, clickPulse: true, trailLength: 0.45
+        });
+      }
+      });
+    })();
+  </script>
+</body>
+</html>
